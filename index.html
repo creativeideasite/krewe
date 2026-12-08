@@ -14,7 +14,7 @@
   header{text-align:center; padding:18px 0 4px;}
   .series{letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--brown); font-weight:700;}
   h1{font-size:2rem; margin:.3em 0 .1em; color:var(--brown); line-height:1.2;}
-  .tagline{font-style:italic; margin:.2em 0 0;}
+  .tagline{font-style:italic; margin:.35em 0 0; font-size:1.18rem; line-height:1.45;}
   .card{background:var(--paper); border:2px solid var(--line); border-radius:22px;
     padding:22px; margin:22px 0; box-shadow:0 8px 28px rgba(60,40,10,.14); text-align:center;}
   .cover{width:min(420px,88vw); border-radius:16px; box-shadow:0 6px 22px rgba(60,40,10,.3);}
@@ -37,6 +37,11 @@
   .plate p{margin:0;}
   .fundraiser{font-size:1.12rem; font-weight:700; color:var(--brown); text-align:center;
     border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:14px 8px; margin:20px 0;}
+  .howitworks{text-align:left; max-width:540px; margin:18px auto 4px; background:var(--cream);
+    border:2px solid var(--line); border-radius:16px; padding:14px 18px 10px;}
+  .howitworks h3{margin:0 0 6px; color:var(--brown); font-size:1.05rem; text-align:center;}
+  .howitworks ol{margin:0; padding-left:22px;}
+  .howitworks li{margin:6px 0;}
   .plain{text-align:left; max-width:560px; margin:0 auto;}
   .plain p{margin:9px 0;}
   footer{text-align:center; font-size:.92rem; color:var(--brown); margin-top:28px;}
@@ -47,8 +52,7 @@
 <div class="wrap">
   <header>
     <p class="series">The Louisiana Bayou Krewe &middot; Bookshelf</p>
-    <h1>Stories from the Bayou, Made to Be Shared</h1>
-    <p class="tagline">Children&rsquo;s books with a Louisiana heart — written and created by Robin Rials Williams.</p>
+    <p class="tagline">Books with a Louisiana heart — written and created by Robin Rials Williams.</p>
   </header>
 
   <section class="card" aria-label="Claude and the Highland Parade">
@@ -76,13 +80,22 @@
     <a class="buybtn" href="https://buy.stripe.com/aFa6oI70AdCt9Np7VGfIs03">Get your copy</a>
     <a class="readbtn" href="/highland-parade/">Already bought? Open your book</a>
 
+    <div class="howitworks">
+      <h3>How it works</h3>
+      <ol>
+        <li>Buy the book.</li>
+        <li>Your personal code appears on the thank-you page right after checkout — write it down or screenshot it.</li>
+        <li>Type the code into the book the first time it opens — one code opens the book on up to 5 of your devices, and after that it just reads, even offline.</li>
+      </ol>
+    </div>
+
     <p class="fundraiser">A portion of the sales from every book goes to the Krewe of Highland</p>
 
     <div class="plain">
       <p><strong>Best on an iPad, tablet, or computer</strong> — the big pictures and coloring pages love a bigger screen. It works on phones too.</p>
-      <p><strong>No accounts, and nothing tracks your child.</strong> When you buy, Stripe emails you a receipt, and your own personal code appears on the thank-you page right after checkout — write it down or screenshot it. The book checks that code once, the first time it opens on a device (one code opens the book on up to 5 devices) — after that it just reads, even offline. No sign-ups, no ads, no tracking.</p>
-      <p><strong>Lost your code?</strong> Email <a href="mailto:robin@creativeideasite.com">robin@creativeideasite.com</a> and Robin will resend it — codes are never lost for good.</p>
-      <p><strong>Not happy?</strong> If the book isn&rsquo;t right for your family, email Robin within the first 14 days and she&rsquo;ll refund your purchase.</p>
+      <p><strong>No accounts, and nothing tracks your child.</strong> When you buy, Stripe emails you a receipt. The book checks your code once, the first time it opens on a device — after that it just reads. No sign-ups, no ads, no tracking.</p>
+      <p><strong>Lost your code?</strong> Email <a href="mailto:info@creativeideasite.com">info@creativeideasite.com</a> and Robin will resend it — codes are never lost for good.</p>
+      <p><strong>All sales are final.</strong> If anything technical goes wrong — your code doesn&rsquo;t arrive, or the book won&rsquo;t open on your device — email <a href="mailto:info@creativeideasite.com">info@creativeideasite.com</a> and Robin will make it right.</p>
     </div>
   </section>
 
