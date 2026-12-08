@@ -6,7 +6,7 @@
 <title>Claude and the Highland Parade — Read-Along</title>
 <script>
 (function(){
-  var STAMP = '20261208T114458Z';
+  var STAMP = '20261208T120054Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -2321,7 +2321,7 @@ render();
        first opens on a device, and after that it just reads.</p>
     <p class="gateSmall">New here? <a id="gateBuy" href="https://buy.stripe.com/aFa6oI70AdCt9Np7VGfIs03">Get your own copy</a>
        &nbsp;&middot;&nbsp; Lost your code? Email
-       <a href="mailto:robin@creativeideasite.com">robin@creativeideasite.com</a>
+       <a href="mailto:info@creativeideasite.com">info@creativeideasite.com</a>
        and Robin will resend it.</p>
   </div>
 </div>
@@ -2448,7 +2448,7 @@ render();
         gate.classList.remove('show');
         updatePlate();
       } else if (j.error === 'device_limit'){
-        fail('This code has already opened the book on 5 devices. Email robin@creativeideasite.com and Robin will help.');
+        fail('This code has already opened the book on 5 devices. Email info@creativeideasite.com and Robin will help.');
       } else if (j.error === 'not_found' || res.status === 404){
         fail('That code doesn\u2019t match any copy of the book. Check the letters and numbers and try again.');
       } else {
