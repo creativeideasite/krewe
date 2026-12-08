@@ -45,7 +45,7 @@
     <p id="retryWrap" style="display:none;"><button class="retrybtn" id="retryBtn" type="button">Try again</button></p>
 
     <p class="small">Lost this page or your code later? Email
-      <a href="mailto:robin@creativeideasite.com">robin@creativeideasite.com</a>
+      <a href="mailto:info@creativeideasite.com">info@creativeideasite.com</a>
       and Robin will resend your code.</p>
   </section>
 
@@ -98,7 +98,7 @@
       } else if (j.error === 'not_paid'){
         showRetry('Stripe doesn\u2019t show your payment as finished just yet. Give it a minute, then tap Try again.');
       } else {
-        showRetry('Your code isn\u2019t ready yet. Tap Try again in a moment — and if it still doesn\u2019t appear, email robin@creativeideasite.com and Robin will send it to you herself.');
+        showRetry('Your code isn\u2019t ready yet. Tap Try again in a moment — and if it still doesn\u2019t appear, email info@creativeideasite.com and Robin will send it to you herself.');
       }
     }).catch(function(){
       showRetry('We couldn\u2019t reach the code box just now. Check your connection, then tap Try again.');
@@ -106,7 +106,7 @@
   }
 
   if (!sid){
-    msg.textContent = 'This is the page where your personal code appears, right after you buy the book. If you bought the book and landed here without a code, email robin@creativeideasite.com and Robin will send it to you.';
+    msg.textContent = 'This is the page where your personal code appears, right after you buy the book. If you bought the book and landed here without a code, email info@creativeideasite.com and Robin will send it to you.';
     return;
   }
   document.getElementById('retryBtn').addEventListener('click', claim);
