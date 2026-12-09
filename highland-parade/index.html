@@ -12,7 +12,7 @@
 
 <script>
 (function(){
-  var STAMP = '20261208T130923Z';
+  var STAMP = '20261209T030608Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -838,12 +838,12 @@ function buildBounds(){
     t += w;
   }
   /* work-batch58: on the chicken's pages, find the moment the
-     narrator reaches the word SQUAWK — the word's character
+     narrator reaches the word SQUEAK — the word's character
      offset inside its sentence, on the same proportional
      bounds the highlighting uses. */
   if (SQUAWK_BOOKS[PAGES[idx].book]){
     for (k = 0; k < currentSentences.length; k++){
-      var off = currentSentences[k].indexOf('SQUAWK');
+      var off = currentSentences[k].indexOf('SQUEAK');
       if (off >= 0){
         squawkAt = sentBounds[k].start +
           (off / currentSentences[k].length) * (sentBounds[k].end - sentBounds[k].start);
@@ -1009,7 +1009,7 @@ if (document.addEventListener){
    the narration; the music ducks under it the same way it ducks
    under a voice.
    Work-batch58 adds the rubber chicken: on the two pages whose
-   text says SQUAWK (HP-26 in the wagon, HP-31 at the goodbye) a
+   text says SQUEAK (HP-26 in the wagon, HP-31 at the goodbye) a
    short CC0 rubber-chicken squawk (Freesound #330278) sounds at
    the moment the narrator reaches the word — timed on the same
    proportional sentence bounds as the highlighting, the music
@@ -1257,7 +1257,7 @@ function playSiren(){
    One short squawk (0.52 s; Freesound #330278, "Rubber chicken
    squeak.wav", CC0; cut and softened like the siren, to RMS
    -26.9 dBFS with a -13.6 peak). It sounds at the moment the
-   narrator reaches the word SQUAWK — timed in buildBounds on
+   narrator reaches the word SQUEAK — timed in buildBounds on
    the same proportional sentence bounds as the word
    highlighting (checked against word-level transcriptions of
    the real recordings: the computed moments land inside the
@@ -2257,7 +2257,7 @@ render();
 </script>
 <script>
 (function(){
-  var files = ["anim.js?v=1", "anim2.js?v=1", "pages-2.js?v=1", "pages-3.js?v=1", "pages-4.js?v=1", "pages-5.js?v=1", "pages-6.js?v=1", "pages-7.js?v=1", "pages-8.js?v=1", "pages-9.js?v=1", "pages-10.js?v=1", "pages-11.js?v=1", "pages-12.js?v=1", "pages-13.js?v=1", "audio-1.js?v=1", "audio-2.js?v=1", "gifs.js?v=1", "gifs2.js?v=1", "gifs3.js?v=1", "gifs4.js?v=1", "gifs5.js?v=1", "gifs6.js?v=1", "gifs7.js?v=1", "gifs8.js?v=1", "gifs9.js?v=1", "gifs10.js?v=1", "gifs11.js?v=1", "dedanim.js?v=1", "dedanim2.js?v=1", "stills.js?v=1", "music.js?v=1"];
+  var files = ["anim.js?v=1", "anim2.js?v=1", "pages-2.js?v=1", "pages-3.js?v=1", "pages-4.js?v=2", "pages-5.js?v=2", "pages-6.js?v=1", "pages-7.js?v=2", "pages-8.js?v=2", "pages-9.js?v=1", "pages-10.js?v=2", "pages-11.js?v=1", "pages-12.js?v=2", "pages-13.js?v=1", "audio-1.js?v=2", "audio-2.js?v=2", "gifs.js?v=1", "gifs2.js?v=1", "gifs3.js?v=1", "gifs4.js?v=1", "gifs5.js?v=1", "gifs6.js?v=1", "gifs7.js?v=1", "gifs8.js?v=1", "gifs9.js?v=1", "gifs10.js?v=1", "gifs11.js?v=1", "dedanim.js?v=1", "dedanim2.js?v=1", "stills.js?v=1", "music.js?v=1"];
   var animmap = [[0, "TITLEGIF"], [39, "TITLEGIF"], [30, "DEDGIF"]];
   var i = 0;
   function done(){
