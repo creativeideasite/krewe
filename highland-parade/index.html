@@ -12,7 +12,7 @@
 
 <script>
 (function(){
-  var STAMP = '20261209T035956Z';
+  var STAMP = '20261209T235105Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -188,8 +188,13 @@
   /* Full-screen colouring (batch41): while the drawing layer is open
      the stage fills the viewport (#stage.fs, sized by drawFitStage) and
      the tools consolidate into ONE slim bar fixed along the bottom of
-     the screen — palette, brush sizes, eraser, Undo, Start Over, Save
-     My Page and Done in a single horizontally scrolling row. */
+     the screen — palette, brush sizes, eraser, Undo, Start Over and
+     Save My Page in a single horizontally scrolling row.
+     work-batch118: Done leaves that row for a slim row of its own
+     directly under the bar, right-aligned — always on screen without
+     scrolling, and nothing floats over the picture (Robin's ruling:
+     pinning Done in the bar squeezed the scrolling tools on an
+     iPhone, and a floating button would cover artwork). */
   #drawTools{display:none; position:fixed; left:0; right:0; bottom:0; z-index:50;
     background:var(--panel); border-top:2px solid #EFE3C2;
     padding:8px 10px calc(8px + env(safe-area-inset-bottom)); margin:0;}
@@ -201,6 +206,7 @@
   #drawMain{display:flex; align-items:center; gap:8px;}
   #drawPin{display:flex; gap:8px; align-items:center; flex:0 0 auto;}
   #drawBar{flex:1 1 auto; min-width:0;}
+  #drawDoneRow{display:flex; justify-content:flex-end; margin-top:6px;}
   #drawBackdrop{display:none; position:fixed; inset:0; top:0; right:0; bottom:0; left:0; z-index:39; background:var(--cream);}
   #authorCoin{display:block; margin:18px auto 0; background:none; border:none; padding:0;
     cursor:pointer; animation:pulse 1.6s ease-in-out 3;}
@@ -358,10 +364,14 @@
         <button class="toolbtn" id="drawSizeS" aria-pressed="false">Small brush</button>
         <button class="toolbtn on" id="drawSizeM" aria-pressed="true">Medium brush</button>
         <button class="toolbtn" id="drawSizeL" aria-pressed="false">Big brush</button>
+        <button class="toolbtn" id="drawFillBtn" aria-pressed="false">&#129530; Fill</button>
+        <button class="toolbtn" id="drawAnswersBtn" aria-expanded="false" style="display:none">&#128269; Answers</button>
         <button class="toolbtn" id="drawClear">Start Over</button>
         <button class="toolbtn" id="drawSave">&#128190; Save My Page</button>
-        <button class="toolbtn" id="drawDone">&#10004; Done</button>
       </div>
+    </div>
+    <div id="drawDoneRow">
+      <button class="toolbtn" id="drawDone">&#10004; Done</button>
     </div>
   </div>
 
@@ -1383,6 +1393,35 @@ var drawCur = null;     /* stroke in progress */
 var drawColor = '#7B2D8B';
 var drawSize = 16;
 var drawErase = false;
+/* work-batch114: the tap-to-fill paint bucket (work-batch113 Phase 2).
+   With the bucket active, a tap — a short, still, single-finger touch —
+   fills the tapped space of the sheet with the current colour, stopping
+   at the sheet's own lines. Fills are actions in drawStrokes like
+   strokes ({fill:true, color, x, y}), so Undo, the eraser, Start Over
+   and Done's mirror all treat them exactly like crayon work. Robin's
+   rulings (2026-12-08): no bucket at all on Parade Day (HP-39); on the
+   maze page the corridors themselves stay crayon work. (The pecan
+   page's inside was at first hand-decorated only; Robin reversed that
+   at 21:56 the same evening — the pecan takes bucket fill AND brush —
+   so HP-37 carries no exclusion. work-batch118.) */
+var drawFill = false;
+var drawTap = null;      /* pending bucket tap {id, cx, cy, t, x, y} */
+var drawMasks = {};      /* book -> {w, h, wall, lum}: the sheet's line mask, built lazily */
+var drawExclusions = {}; /* book -> Uint8Array: Robin's no-fill region for that page */
+var DRAW_FILL_OFF = { 39: true };
+var DRAW_FILL_EXCLUDE_SEED = { 43: [414, 477] };
+/* work-batch118: on the word find (HP-41) the bucket also works as a
+   swipe — drag across a word and every letter box the finger crosses
+   fills at once, the whole drag committed as ONE action (one Undo
+   step); a tap still fills a single box. The grid geometry is the
+   Phase 1 measurement taken from the sheet itself (work-batch113:
+   grid lines at x = 276 + 78c, y = 334 + 78r on the 1254x1272 sheet;
+   re-verified box by box for work-batch118 — all 81 boxes are sealed
+   by the grown wall mask). A swipe paints whole boxes: the box's
+   paper takes the colour through the same luminance ramp as a flood
+   fill, so the letter and the lines show through. */
+var DRAW_GRID_41 = { x: 276, y: 334, cell: 78, cols: 9, rows: 9 };
+var drawSwipe = null;  /* word-find swipe in progress {id, color, lastX, lastY, cells, seen} */
 var DRAW_COLORS = ['#E23B3B', '#F28C28', '#FFD23F', '#3FA34D', '#2AB7CA', '#3B6FE0',
                    '#7B2D8B', '#EF6FB0', '#8B5A2B', '#6B6B6B', '#222222', '#FFFFFF'];
 var DRAW_COLOR_NAMES = ['Red', 'Orange', 'Yellow', 'Green', 'Turquoise', 'Blue',
@@ -1470,6 +1509,7 @@ function drawPinchUpdate(){
   Object.keys(DRAW_SIZES).forEach(function(id){
     document.getElementById(id).addEventListener('click', function(){
       drawSize = DRAW_SIZES[id];
+      drawFillSet(false);
       Object.keys(DRAW_SIZES).forEach(function(k){
         var kb = document.getElementById(k);
         kb.classList.toggle('on', k === id);
@@ -1477,7 +1517,22 @@ function drawPinchUpdate(){
       });
     });
   });
+  var fillBtn = document.getElementById('drawFillBtn');
+  if (fillBtn) fillBtn.addEventListener('click', function(){ drawFillSet(!drawFill); });
 })();
+
+function drawFillSet(on){
+  drawFill = !!on;
+  drawTap = null;
+  drawSwipe = null;
+  if (drawFill){
+    drawErase = false;
+    var er = document.getElementById('drawEraser');
+    if (er){ er.classList.remove('on'); er.setAttribute('aria-pressed', 'false'); }
+  }
+  var fb = document.getElementById('drawFillBtn');
+  if (fb){ fb.classList.toggle('on', drawFill); fb.setAttribute('aria-pressed', drawFill ? 'true' : 'false'); }
+}
 
 function drawKey(){ return PAGES[idx].book; }
 function drawFitCanvas(){
@@ -1514,10 +1569,210 @@ function drawPaintStroke(st, from, to){
   }
   drawCtx.restore();
 }
+function drawFlood(mask, sx, sy){
+  /* 4-connected scanline flood fill over the mask's passable pixels
+     from (sx, sy); returns a Uint8Array region, or null when the seed
+     is a wall or outside. 4-connectivity is load-bearing: the word
+     find's 1 px grid lines would leak diagonally (Phase 1). */
+  var w = mask.w, h = mask.h, wall = mask.wall;
+  if (sx < 0 || sy < 0 || sx >= w || sy >= h) return null;
+  var start = sy * w + sx;
+  if (wall[start]) return null;
+  var region = new Uint8Array(w * h);
+  var stack = [start];
+  region[start] = 1;
+  while (stack.length){
+    var o = stack.pop();
+    var x = o % w, y = (o / w) | 0;
+    var lx = x;
+    while (lx > 0 && !wall[y * w + lx - 1] && !region[y * w + lx - 1]) lx--;
+    var rx = x;
+    while (rx < w - 1 && !wall[y * w + rx + 1] && !region[y * w + rx + 1]) rx++;
+    for (var cx = lx; cx <= rx; cx++){
+      var co = y * w + cx;
+      region[co] = 1;
+      if (y > 0 && !wall[co - w] && !region[co - w]){ region[co - w] = 1; stack.push(co - w); }
+      if (y < h - 1 && !wall[co + w] && !region[co + w]){ region[co + w] = 1; stack.push(co + w); }
+    }
+  }
+  return region;
+}
+function drawBuildMask(){
+  /* The current sheet's line mask, built once per page from the page
+     picture itself: a pixel is a wall when the darkest luminance in
+     its 5x5 neighbourhood is under 0.70 — the 2 px wall growth closes
+     the hairline gaps Phase 1 found (Claude's head outline on HP-33
+     leaks without it). Robin's no-fill regions are flooded once from
+     their seeds at the same time, so a tap inside one can be refused. */
+  var book = drawKey();
+  if (drawMasks[book]) return drawMasks[book];
+  if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) return null;
+  var w = imgEl.naturalWidth, h = imgEl.naturalHeight, n = w * h;
+  var off = document.createElement('canvas');
+  off.width = w; off.height = h;
+  var octx = off.getContext('2d');
+  if (!octx || !octx.getImageData) return null;
+  var data;
+  try {
+    octx.drawImage(imgEl, 0, 0, w, h);
+    data = octx.getImageData(0, 0, w, h).data;
+  } catch (e) { return null; }
+  var lum = new Uint8Array(n);
+  var wall = new Uint8Array(n);
+  var i, x, y, o;
+  for (i = 0; i < n; i++){
+    var l = (0.2126 * data[i * 4] + 0.7152 * data[i * 4 + 1] + 0.0722 * data[i * 4 + 2]) / 255;
+    lum[i] = Math.round(l * 255);
+    wall[i] = l < 0.70 ? 1 : 0;
+  }
+  for (var pass = 0; pass < 2; pass++){
+    var grown = new Uint8Array(n);
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++){
+      o = y * w + x;
+      grown[o] = (wall[o] || (x > 0 && wall[o - 1]) || (x < w - 1 && wall[o + 1])) ? 1 : 0;
+    }
+    wall = grown;
+    grown = new Uint8Array(n);
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++){
+      o = y * w + x;
+      grown[o] = (wall[o] || (y > 0 && wall[o - w]) || (y < h - 1 && wall[o + w])) ? 1 : 0;
+    }
+    wall = grown;
+  }
+  var mask = { w: w, h: h, wall: wall, lum: lum };
+  drawMasks[book] = mask;
+  var seed = DRAW_FILL_EXCLUDE_SEED[book];
+  if (seed){
+    var ex = drawFlood(mask, seed[0], seed[1]);
+    if (ex) drawExclusions[book] = ex;
+  }
+  return mask;
+}
+function drawFillRegion(book, x, y){
+  /* The region a bucket tap at canvas point (x, y) would fill, or
+     null: bucket off for the page, the seed on a line, the seed inside
+     one of Robin's no-fill regions, or the mask not ready. Pure array
+     work once the mask exists, so a replay always recomputes the very
+     same region from the sheet. */
+  if (DRAW_FILL_OFF[book]) return null;
+  var mask = drawMasks[book] || drawBuildMask();
+  if (!mask) return null;
+  /* (x, y) is a point in SHEET space — the mask's own pixels.
+     Fill actions are stored in sheet space (see drawEndStroke), so
+     a replay after the canvas is refitted to the sheet's true size
+     still lands on the same spot of the picture. */
+  var sx = Math.floor(x), sy = Math.floor(y);
+  if (sx < 0 || sy < 0 || sx >= mask.w || sy >= mask.h) return null;
+  var ex = drawExclusions[book];
+  if (ex && ex[sy * mask.w + sx]) return null;
+  return drawFlood(mask, sx, sy);
+}
+function drawPaintFill(st){
+  var book = drawKey();
+  var region = drawFillRegion(book, st.x, st.y);
+  if (!region) return;
+  var mask = drawMasks[book];
+  var w = mask.w, h = mask.h, n = w * h;
+  var off = document.createElement('canvas');
+  off.width = w; off.height = h;
+  var octx = off.getContext('2d');
+  if (!octx || !octx.createImageData || !octx.putImageData) return;
+  var img = octx.createImageData(w, h);
+  var d = img.data;
+  var r = parseInt(st.color.slice(1, 3), 16),
+      g = parseInt(st.color.slice(3, 5), 16),
+      b = parseInt(st.color.slice(5, 7), 16);
+  var lum = mask.lum;
+  for (var i = 0; i < n; i++){
+    if (!region[i]) continue;
+    var a = (lum[i] - 179) / 76;  /* paper white paints full; the fade into a line stays soft */
+    if (a > 1) a = 1; else if (a < 0) a = 0;
+    var o = i * 4;
+    d[o] = r; d[o + 1] = g; d[o + 2] = b; d[o + 3] = Math.round(255 * a);
+  }
+  octx.putImageData(img, 0, 0);
+  drawCtx.save();
+  drawCtx.globalCompositeOperation = 'source-over';
+  drawCtx.drawImage(off, 0, 0, drawCanvas.width, drawCanvas.height);
+  drawCtx.restore();
+}
+function drawGridCell(cx, cy){
+  /* The word-find box under a CANVAS-space point, or null: outside
+     the grid, or the sheet mask not ready yet. */
+  var mask = drawMasks[drawKey()] || drawBuildMask();
+  if (!mask) return null;
+  var sx = cx * mask.w / (drawCanvas.width || mask.w);
+  var sy = cy * mask.h / (drawCanvas.height || mask.h);
+  var c = Math.floor((sx - DRAW_GRID_41.x) / DRAW_GRID_41.cell);
+  var r = Math.floor((sy - DRAW_GRID_41.y) / DRAW_GRID_41.cell);
+  if (c < 0 || r < 0 || c >= DRAW_GRID_41.cols || r >= DRAW_GRID_41.rows) return null;
+  return [c, r];
+}
+function drawPaintCells(st){
+  /* Paint whole word-find boxes (a committed swipe action, or one
+     box of a live swipe): each box's paper takes the fill colour
+     through the same luminance ramp drawPaintFill uses, so letters
+     and grid lines stay visible. Actions are {grid:true, color,
+     cells:[[c, r], ...]} — a replay recomputes the very same boxes
+     from the sheet mask, exactly like a flood fill's region. */
+  var book = drawKey();
+  var mask = drawMasks[book] || drawBuildMask();
+  if (!mask) return;
+  var w = mask.w, h = mask.h;
+  var off = document.createElement('canvas');
+  off.width = w; off.height = h;
+  var octx = off.getContext('2d');
+  if (!octx || !octx.createImageData || !octx.putImageData) return;
+  var img = octx.createImageData(w, h);
+  var d = img.data;
+  var r = parseInt(st.color.slice(1, 3), 16),
+      g = parseInt(st.color.slice(3, 5), 16),
+      b = parseInt(st.color.slice(5, 7), 16);
+  var lum = mask.lum, G = DRAW_GRID_41;
+  for (var k = 0; k < st.cells.length; k++){
+    var x0 = G.x + G.cell * st.cells[k][0], y0 = G.y + G.cell * st.cells[k][1];
+    for (var y = y0 + 2; y < y0 + G.cell - 2; y++){
+      for (var x = x0 + 2; x < x0 + G.cell - 2; x++){
+        var i = y * w + x;
+        var a = (lum[i] - 179) / 76;  /* paper white paints full; lines stay soft, as in a flood fill */
+        if (a > 1) a = 1; else if (a < 0) a = 0;
+        if (a <= 0) continue;
+        var o = i * 4;
+        d[o] = r; d[o + 1] = g; d[o + 2] = b; d[o + 3] = Math.round(255 * a);
+      }
+    }
+  }
+  octx.putImageData(img, 0, 0);
+  drawCtx.save();
+  drawCtx.globalCompositeOperation = 'source-over';
+  drawCtx.drawImage(off, 0, 0, drawCanvas.width, drawCanvas.height);
+  drawCtx.restore();
+}
+function drawSwipeTo(cx, cy){
+  /* Extend the live word-find swipe to a CANVAS-space point: the
+     segment from the last point is sampled finely, so even a fast
+     swipe cannot jump over a box, and every new box crossed paints
+     at once (the action itself is committed on pointerup). */
+  if (!drawSwipe) return;
+  var dx = cx - drawSwipe.lastX, dy = cy - drawSwipe.lastY;
+  var steps = Math.max(1, Math.ceil(Math.sqrt(dx * dx + dy * dy) / 12));
+  for (var s = 1; s <= steps; s++){
+    var cell = drawGridCell(drawSwipe.lastX + dx * s / steps, drawSwipe.lastY + dy * s / steps);
+    if (!cell) continue;
+    var key = cell[0] + ',' + cell[1];
+    if (drawSwipe.seen[key]) continue;
+    drawSwipe.seen[key] = true;
+    drawSwipe.cells.push(cell);
+    drawPaintCells({ grid: true, color: drawSwipe.color, cells: [cell] });
+  }
+  drawSwipe.lastX = cx; drawSwipe.lastY = cy;
+}
 function drawRedraw(){
   drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
   var list = drawStrokes[drawKey()] || [];
-  for (var i = 0; i < list.length; i++) drawPaintStroke(list[i]);
+  for (var i = 0; i < list.length; i++){
+    if (list[i].grid) drawPaintCells(list[i]); else if (list[i].fill) drawPaintFill(list[i]); else drawPaintStroke(list[i]);
+  }
 }
 function drawSyncView(){
   /* Batch50: Done keeps the drawing. The strokes live in drawStrokes
@@ -1555,6 +1810,14 @@ function openDraw(){
   stopNarration();
   drawFitCanvas();
   drawResetZoom();
+  drawTap = null;
+  drawSwipe = null;
+  var fillBtn2 = document.getElementById('drawFillBtn');
+  if (fillBtn2){
+    var fillOff = !!DRAW_FILL_OFF[PAGES[idx].book];
+    fillBtn2.style.display = fillOff ? 'none' : '';
+    if (fillOff) drawFillSet(false);
+  }
   drawOpen = true;
   pagePickerEl.disabled = true;
   drawCanvas.style.display = 'block';
@@ -1568,8 +1831,9 @@ function openDraw(){
   playBtnEl2.style.display = 'none';
   var answersBtnDraw = document.getElementById('answersBtn');
   if (answersBtnDraw) answersBtnDraw.style.display = 'none';
-  var answersImgDraw = document.getElementById('answersImg');
-  if (answersImgDraw) answersImgDraw.style.display = 'none';
+  setAnswers(false);
+  var drawAnswersBtnNow = document.getElementById('drawAnswersBtn');
+  if (drawAnswersBtnNow) drawAnswersBtnNow.style.display = PAGES[idx].answersFile ? '' : 'none';
   hotBtn.style.display = 'none';
   drawRedraw();
 }
@@ -1578,6 +1842,8 @@ function closeDraw(){
   drawOpen = false;
   pagePickerEl.disabled = false;
   drawCur = null;
+  drawTap = null;
+  drawSwipe = null;
   drawResetZoom();
   drawToolsEl.style.display = 'none';
   if (drawBackdropEl) drawBackdropEl.style.display = 'none';
@@ -1593,14 +1859,37 @@ function closeDraw(){
 }
 playBtnEl2.addEventListener('click', openDraw);
 if (window.addEventListener) window.addEventListener('resize', function(){ if (drawOpen) drawFitStage(); });
+function setAnswers(show){
+  /* One answers state for both buttons (work-batch118): the reading
+     view's "Check the answers" and the colouring bar's "Answers"
+     drive the SAME overlay — the solution picture laid over the
+     sheet — and keep each other's words in step (Robin: the button
+     lives in both places). The overlay never takes pointer events,
+     so colouring carries on underneath it, and hiding it hands the
+     page straight back to the crayons. */
+  var im = document.getElementById('answersImg');
+  if (!im) return;
+  im.style.display = show ? 'block' : 'none';
+  var b1 = document.getElementById('answersBtn');
+  if (b1){
+    b1.textContent = show ? 'Hide the answers' : '\uD83D\uDD0D Check the answers';
+    b1.setAttribute('aria-expanded', show ? 'true' : 'false');
+  }
+  var b2 = document.getElementById('drawAnswersBtn');
+  if (b2){
+    b2.textContent = show ? 'Hide the answers' : '\uD83D\uDD0D Answers';
+    b2.setAttribute('aria-expanded', show ? 'true' : 'false');
+  }
+}
 document.getElementById('answersBtn').addEventListener('click', function(){
   var im = document.getElementById('answersImg');
-  var btn = document.getElementById('answersBtn');
   if (!im || !PAGES[idx].answersFile) return;
-  var show = im.style.display !== 'block';
-  im.style.display = show ? 'block' : 'none';
-  btn.textContent = show ? 'Hide the answers' : '\uD83D\uDD0D Check the answers';
-  btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+  setAnswers(im.style.display !== 'block');
+});
+document.getElementById('drawAnswersBtn').addEventListener('click', function(){
+  var im = document.getElementById('answersImg');
+  if (!im || !PAGES[idx].answersFile) return;
+  setAnswers(im.style.display !== 'block');
 });
 document.getElementById('drawDone').addEventListener('click', closeDraw);
 document.getElementById('drawUndo').addEventListener('click', function(){
@@ -1616,6 +1905,7 @@ document.getElementById('drawClear').addEventListener('click', function(){
 (function(){
   var eraserBtn = document.getElementById('drawEraser');
   eraserBtn.addEventListener('click', function(){
+    drawFillSet(false);
     drawErase = !drawErase;
     eraserBtn.classList.toggle('on', drawErase);
     eraserBtn.setAttribute('aria-pressed', drawErase ? 'true' : 'false');
@@ -1643,9 +1933,24 @@ drawCanvas.addEventListener('pointerdown', function(e){
       drawRedraw();
     }
     drawPinch = null;
+    drawTap = null;
+    if (drawSwipe){ drawSwipe = null; drawRedraw(); }
     return;
   }
   if (Object.keys(drawPointers).length > 2) return;
+  if (drawFill){
+    var fp = drawEvtPoint(e);
+    if (drawKey() === 41 && drawGridCell(fp[0], fp[1])){
+      /* word find: inside the grid the bucket becomes a swipe —
+         boxes fill as the finger crosses them and the whole drag
+         is committed as ONE action when the finger lifts */
+      drawSwipe = { id: e.pointerId, color: drawColor, lastX: fp[0], lastY: fp[1], cells: [], seen: {} };
+      drawSwipeTo(fp[0], fp[1]);
+      return;
+    }
+    drawTap = { id: e.pointerId, cx: e.clientX, cy: e.clientY, t: Date.now(), x: fp[0], y: fp[1] };
+    return;
+  }
   drawCur = { color: drawColor, size: drawSize, erase: drawErase, points: [drawEvtPoint(e)] };
   (drawStrokes[drawKey()] = drawStrokes[drawKey()] || []).push(drawCur);
   drawPaintStroke(drawCur);
@@ -1653,6 +1958,16 @@ drawCanvas.addEventListener('pointerdown', function(e){
 drawCanvas.addEventListener('pointermove', function(e){
   if (drawPointers[e.pointerId]) drawPointers[e.pointerId] = [e.clientX, e.clientY];
   if (Object.keys(drawPointers).length === 2){ drawPinchUpdate(); return; }
+  if (drawSwipe && e.pointerId === drawSwipe.id){
+    e.preventDefault();
+    var sp = drawEvtPoint(e);
+    drawSwipeTo(sp[0], sp[1]);
+    return;
+  }
+  if (drawTap && e.pointerId === drawTap.id){
+    var dxm = e.clientX - drawTap.cx, dym = e.clientY - drawTap.cy;
+    if (dxm * dxm + dym * dym > 100) drawTap = null;
+  }
   if (!drawCur) return;
   e.preventDefault();
   var before = drawCur.points.length - 1;
@@ -1660,6 +1975,35 @@ drawCanvas.addEventListener('pointermove', function(e){
   drawPaintStroke(drawCur, before, before + 1);
 });
 function drawEndStroke(e){
+  if (drawSwipe && e && e.pointerId === drawSwipe.id){
+    var sw = drawSwipe;
+    drawSwipe = null;
+    if (e.type === 'pointercancel'){
+      drawRedraw();  /* the uncommitted boxes were only painted live */
+    } else if (sw.cells.length){
+      (drawStrokes[drawKey()] = drawStrokes[drawKey()] || []).push(
+        { fill: true, grid: true, color: sw.color, cells: sw.cells });
+    }
+  }
+  if (drawTap && e && e.pointerId === drawTap.id){
+    var tap = drawTap;
+    drawTap = null;
+    if (e.type !== 'pointercancel' && Object.keys(drawPointers).length <= 1 &&
+        Date.now() - tap.t <= 600){
+      var mask = drawMasks[drawKey()] || drawBuildMask();
+      if (mask){
+        /* the tap arrives in canvas space; store the fill in sheet
+           space, the one space that never changes under it */
+        var mx = tap.x * mask.w / (drawCanvas.width || mask.w),
+            my = tap.y * mask.h / (drawCanvas.height || mask.h);
+        if (drawFillRegion(drawKey(), mx, my)){
+          var fst = { fill: true, color: drawColor, x: mx, y: my };
+          (drawStrokes[drawKey()] = drawStrokes[drawKey()] || []).push(fst);
+          drawPaintFill(fst);
+        }
+      }
+    }
+  }
   if (e && e.pointerId !== undefined) delete drawPointers[e.pointerId];
   drawPinch = null;
   drawCur = null;
