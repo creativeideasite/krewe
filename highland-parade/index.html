@@ -12,7 +12,7 @@
 
 <script>
 (function(){
-  var STAMP = '20261209T032922Z';
+  var STAMP = '20261209T035956Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -28,6 +28,7 @@
 })();
 </script>
 
+<meta name="apple-mobile-web-app-title" content="Bayou Krewe">
 <style>
   :root{
     --cream:#FBF6E9; --panel:#FFFDF6; --ink:#33261F; --gold:#C89E54;
@@ -634,6 +635,15 @@ function buildPicker(){
   authorOpt.value = 'author';
   authorOpt.textContent = 'Read about the author';
   pagePickerEl.appendChild(authorOpt);
+  /* End credits (work-batch116, Robin 2026-12-08): the picker's
+     last entry jumps straight to the end screen — the same
+     screen a reader reaches by turning past the last page. Like
+     the author entry it navigates nowhere in PAGES; the picker
+     returns to the current page's entry afterwards. */
+  var endOpt = document.createElement('option');
+  endOpt.value = 'end';
+  endOpt.textContent = 'End credits';
+  pagePickerEl.appendChild(endOpt);
   pagePickerEl.value = String(idx);
 }
 buildPicker();
@@ -641,6 +651,11 @@ pagePickerEl.addEventListener('change', function(){
   if (pagePickerEl.value === 'author'){
     pagePickerEl.value = String(idx);
     openAuthor(pagePickerEl);
+    return;
+  }
+  if (pagePickerEl.value === 'end'){
+    pagePickerEl.value = String(idx);
+    showEnd();
     return;
   }
   goTo(parseInt(pagePickerEl.value, 10));
@@ -757,6 +772,17 @@ function render(){
   squawkArrivalCheck();
 }
 
+/* showEnd (work-batch116): the end screen, shared by natural
+   arrival (goTo past the last page) and the page picker's
+   "End credits" entry, so the two can never drift. */
+function showEnd(){
+  var endGifEl = document.getElementById('endGif');
+  var endSrc = (prefersReducedMotion() && GIF_STILLS.kingcake) ? GIF_STILLS.kingcake : GIFS.kingcake;
+  if (endGifEl && endSrc){ endGifEl.src = endSrc; endGifEl.style.display = 'block'; }
+  document.getElementById('endScreen').classList.add('show');
+  stopNarration();
+}
+
 function goTo(n){
   if (n < 0) n = 0;
   if (n >= PAGES.length){
@@ -764,11 +790,7 @@ function goTo(n){
        the last loaded page is not the end of the book — remember the
        intent and let the completion hook show the end screen. */
     if (!DATA_COMPLETE){ pendingEnd = true; return; }
-    var endGifEl = document.getElementById('endGif');
-    var endSrc = (prefersReducedMotion() && GIF_STILLS.kingcake) ? GIF_STILLS.kingcake : GIFS.kingcake;
-    if (endGifEl && endSrc){ endGifEl.src = endSrc; endGifEl.style.display = 'block'; }
-    document.getElementById('endScreen').classList.add('show');
-    stopNarration();
+    showEnd();
     return;
   }
   idx = n;
