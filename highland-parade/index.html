@@ -12,7 +12,7 @@
 
 <script>
 (function(){
-  var STAMP = '20261210T125657Z';
+  var STAMP = '20261210T130224Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -2716,7 +2716,11 @@ render();
    unlock the device never asks again and no further checks happen:
    the book reads fully offline. No reading activity is recorded
    anywhere — the one check records only that this device opened
-   the book, which is how the 5-device allowance is counted. */
+   the book, which is how the 5-device allowance is counted.
+   work-batch167 adds one more door: a library link carrying its
+   code in the address opens the book without typing, through the
+   library-only check lbk_redeem_library_code (see the library
+   section below); the stored unlock is identical in shape. */
 (function(){
   var SB_URL = 'https://uqhblstwtbthrgkksrpc.supabase.co';
   var SB_KEY = 'sb_publishable_e332ztzflDHIEGDs4_2lOQ_pwRHb28B';
@@ -2778,13 +2782,93 @@ render();
   }
   updatePlate();
 
-  /* --- the gate itself --- */
-  if (readUnlock()){
-    gate.classList.remove('show');
-  } else {
+  /* --- work-batch167: library links. A library's copy of the book
+     is opened from a link that carries its code in the address
+     (?code=...). When the book opens from such a link on a device
+     with no unlock stored, the code is checked through
+     lbk_redeem_library_code — a door that opens ONLY for library
+     codes, so a buyer's personal code pasted into a link can never
+     redeem itself silently (and never spends one of the buyer's
+     devices). On success the unlock is stored exactly like a typed
+     redemption — same key, same shape — and the code is scrubbed
+     from the address bar so it does not linger in the browser
+     history or a screenshot. On any failure (wrong code, revoked
+     code, no connection) nothing is said and nothing is stored: the
+     ordinary gate simply appears, as if the link had carried no
+     code at all. A device that already holds an unlock (a buyer's
+     own copy) is never touched by a library link. --- */
+  function linkCode(){
+    try {
+      var m = /[?&]code=([^&#]*)/.exec(window.location.search || '');
+      return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    } catch (e) { return ''; }
+  }
+  function stripLinkCode(){
+    try {
+      if (!window.history || !history.replaceState) return;
+      var q = (window.location.search || '').replace(/^\?/, '');
+      if (!q) return;
+      var keep = [];
+      var parts = q.split('&');
+      for (var i = 0; i < parts.length; i++){
+        if (parts[i] && parts[i].split('=')[0] !== 'code') keep.push(parts[i]);
+      }
+      history.replaceState(null, '', window.location.pathname +
+        (keep.length ? '?' + keep.join('&') : '') + (window.location.hash || ''));
+    } catch (e) {}
+  }
+  function showGate(){
     gate.classList.add('show');
     var ci = document.getElementById('gateCode');
     if (ci) { try { ci.focus({ preventScroll: true }); } catch (e) { try { ci.focus(); } catch (e2) {} } }
+  }
+  function tryLibraryLink(code){
+    var done = false;
+    var timer = null, ctl = null;
+    if (window.AbortController){
+      ctl = new AbortController();
+      timer = setTimeout(function(){ try { ctl.abort(); } catch (e) {} }, 15000);
+    }
+    function fallThrough(){
+      if (done) return; done = true;
+      if (timer) clearTimeout(timer);
+      stripLinkCode();
+      showGate();
+    }
+    fetch(SB_URL + '/rest/v1/rpc/lbk_redeem_library_code', {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ p_code: code, p_device_id: deviceId() }),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(r){
+      return r.json().then(function(j){ return { status: r.status, body: j }; });
+    }).then(function(res){
+      var j = res.body || {};
+      if (res.status === 200 && j.ok){
+        done = true;
+        if (timer) clearTimeout(timer);
+        lsSet(UNLOCK_KEY, JSON.stringify({ code: j.code || code, name: j.name || '' }));
+        stripLinkCode();
+        gate.classList.remove('show');
+        updatePlate();
+      } else {
+        fallThrough();
+      }
+    }).catch(fallThrough);
+  }
+
+  /* --- the gate itself --- */
+  if (readUnlock()){
+    gate.classList.remove('show');
+    if (linkCode()) stripLinkCode();
+  } else {
+    var lc = linkCode();
+    if (lc){ tryLibraryLink(lc); }
+    else { showGate(); }
   }
 
   function say(text){ msg.textContent = text; }
