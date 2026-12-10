@@ -12,7 +12,7 @@
 
 <script>
 (function(){
-  var STAMP = '20261210T130224Z';
+  var STAMP = '20261210T211505Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -195,26 +195,26 @@
   #answersBtn:active{background:#A63E36;}
   /* Full-screen colouring (batch41): while the drawing layer is open
      the stage fills the viewport (#stage.fs, sized by drawFitStage) and
-     the tools consolidate into ONE slim bar fixed along the bottom of
-     the screen — palette, brush sizes, eraser, Undo, Start Over and
-     Save My Page in a single horizontally scrolling row.
-     work-batch118: Done leaves that row for a slim row of its own
-     directly under the bar, right-aligned — always on screen without
-     scrolling, and nothing floats over the picture (Robin's ruling:
-     pinning Done in the bar squeezed the scrolling tools on an
-     iPhone, and a floating button would cover artwork). */
+     the tools consolidate into a slim bar fixed along the bottom of
+     the screen.
+     work-batch118: Done leaves the scrolling row for a slim row of
+     its own directly under the bar (Robin's ruling).
+     work-batch182: Robin found the scrolling row hard to use on her
+     phone — the tools now sit in TWO fixed rows, everything visible
+     at phone width with NO horizontal scrolling anywhere: row 1 is
+     the 12 colour swatches (flex-sized circles), row 2 is the brush
+     sizes, Fill, Eraser, Undo and the Answers toggle; Start Over and
+     Save My Page ride in the Done row beside a wide Done button. */
   #drawTools{display:none; position:fixed; left:0; right:0; bottom:0; z-index:50;
     background:var(--panel); border-top:2px solid #EFE3C2;
-    padding:8px 10px calc(8px + env(safe-area-inset-bottom)); margin:0;}
-  #drawTools .trow{display:flex; flex-wrap:nowrap; gap:8px; align-items:center;
-    overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
-  #drawTools .trow::-webkit-scrollbar{display:none;}
-  #drawBarLabel{font-size:.78rem; color:#8A7A5F; margin:0 0 5px 2px;}
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom)); margin:0;}
+  #drawTools .trow{display:flex; flex-wrap:nowrap; gap:5px; align-items:center; width:100%;}
   #drawZoomHint{font-size:.78rem; color:#8A7A5F; margin:0 0 5px 2px;}
-  #drawMain{display:flex; align-items:center; gap:8px;}
-  #drawPin{display:flex; gap:8px; align-items:center; flex:0 0 auto;}
-  #drawBar{flex:1 1 auto; min-width:0;}
-  #drawDoneRow{display:flex; justify-content:flex-end; margin-top:6px;}
+  #drawBar{margin-top:6px;}
+  #drawBar #drawAnswersBtn{font-size:.72rem;}
+  #drawBar .toolbtn{flex:1 1 auto; min-width:0; padding:6px 2px; font-size:.76rem;}
+  #drawDoneRow{display:flex; gap:8px; align-items:center; margin-top:6px;}
+  #drawDone{flex:1 1 auto;}
   #drawBackdrop{display:none; position:fixed; inset:0; top:0; right:0; bottom:0; left:0; z-index:39; background:var(--cream);}
   #authorCoin{display:block; margin:18px auto 0; background:none; border:none; padding:0;
     cursor:pointer; animation:pulse 1.6s ease-in-out 3;}
@@ -271,10 +271,10 @@
   .musicVolRow label{display:block; font-weight:700; font-size:.95rem;}
   .musicVolRow input[type="range"]{display:block; width:100%; height:44px; margin:0; accent-color:var(--gold); cursor:pointer;}
   #endGif{margin-left:auto; margin-right:auto;}
-  #drawPalette{display:flex; gap:8px; align-items:center; flex:0 0 auto;}
-  #drawTools .toolbtn{flex:0 0 auto; white-space:nowrap; min-height:44px;}
+  #drawPalette{display:flex; gap:6px; align-items:center; justify-content:center; width:100%;}
+  #drawTools .toolbtn{white-space:nowrap; min-height:44px;}
   #stage.fs{position:fixed; z-index:40; margin:0; border-radius:0; box-shadow:none;}
-  .swatch{width:44px; height:44px; border-radius:50%; border:3px solid #fff; padding:0;
+  .swatch{flex:1 1 0; min-width:0; max-width:44px; aspect-ratio:1/1; height:auto; border-radius:50%; border:3px solid #fff; padding:0;
     box-shadow:0 0 0 2px #B9A77F;}
   .swatch.on{box-shadow:0 0 0 3px var(--ink);}
   .toolbtn{min-height:48px; padding:6px 14px; border-radius:12px; border:2px solid var(--gold);
@@ -360,25 +360,20 @@
 
   <div id="drawBackdrop" aria-hidden="true"></div>
   <div id="drawTools">
-    <div id="drawBarLabel">Toolbar — swipe for more</div>
     <div id="drawZoomHint">Pinch to zoom — make it bigger to color the small spots!</div>
-    <div id="drawMain">
-      <div id="drawPin">
-        <button class="toolbtn" id="drawEraser" aria-pressed="false">Eraser</button>
-        <button class="toolbtn" id="drawUndo">&#8630; Undo</button>
-      </div>
-      <div class="trow" id="drawBar">
-        <div id="drawPalette"></div>
-        <button class="toolbtn" id="drawSizeS" aria-pressed="false">Small brush</button>
-        <button class="toolbtn on" id="drawSizeM" aria-pressed="true">Medium brush</button>
-        <button class="toolbtn" id="drawSizeL" aria-pressed="false">Big brush</button>
-        <button class="toolbtn" id="drawFillBtn" aria-pressed="false">&#129530; Fill</button>
-        <button class="toolbtn" id="drawAnswersBtn" aria-expanded="false" style="display:none">&#128269; Answers</button>
-        <button class="toolbtn" id="drawClear">Start Over</button>
-        <button class="toolbtn" id="drawSave">&#128190; Save My Page</button>
-      </div>
+    <div id="drawPalette"></div>
+    <div class="trow" id="drawBar">
+      <button class="toolbtn" id="drawSizeS" aria-pressed="false" aria-label="Small brush">Small</button>
+      <button class="toolbtn on" id="drawSizeM" aria-pressed="true" aria-label="Medium brush">Medium</button>
+      <button class="toolbtn" id="drawSizeL" aria-pressed="false" aria-label="Big brush">Big</button>
+      <button class="toolbtn" id="drawFillBtn" aria-pressed="false">&#129530; Fill</button>
+      <button class="toolbtn" id="drawEraser" aria-pressed="false">Eraser</button>
+      <button class="toolbtn" id="drawUndo">&#8630; Undo</button>
+      <button class="toolbtn" id="drawAnswersBtn" aria-expanded="false" style="display:none">&#128269; Answers</button>
     </div>
     <div id="drawDoneRow">
+      <button class="toolbtn" id="drawClear">Start Over</button>
+      <button class="toolbtn" id="drawSave" aria-label="Save My Page">&#128190; Save</button>
       <button class="toolbtn" id="drawDone">&#10004; Done</button>
     </div>
   </div>
