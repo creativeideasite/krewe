@@ -12,7 +12,7 @@
 
 <script>
 (function(){
-  var STAMP = '20261210T222807Z';
+  var STAMP = '20261210T230555Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -1933,6 +1933,17 @@ function openDraw(){
     var fillOff = !!DRAW_FILL_OFF[PAGES[idx].book];
     fillBtn2.style.display = fillOff ? 'none' : '';
     if (fillOff) drawFillSet(false);
+  }
+  /* work-batch185: the maze page (HP-43) always opens with the
+     pencil (brush) active, whatever tool was last used on other
+     pages, so the first drag draws the maze path instead of
+     filling. The bucket stays available if the reader taps it
+     deliberately; its corridor exclusion is unchanged. */
+  if (PAGES[idx].book === 43){
+    drawErase = false;
+    var erMaze = document.getElementById('drawEraser');
+    if (erMaze){ erMaze.classList.remove('on'); erMaze.setAttribute('aria-pressed', 'false'); }
+    drawFillSet(false);
   }
   drawOpen = true;
   pagePickerEl.disabled = true;
