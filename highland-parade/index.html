@@ -12,7 +12,7 @@
 
 <script>
 (function(){
-  var STAMP = '20261210T211505Z';
+  var STAMP = '20261210T222807Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -199,21 +199,36 @@
      the screen.
      work-batch118: Done leaves the scrolling row for a slim row of
      its own directly under the bar (Robin's ruling).
-     work-batch182: Robin found the scrolling row hard to use on her
-     phone — the tools now sit in TWO fixed rows, everything visible
-     at phone width with NO horizontal scrolling anywhere: row 1 is
-     the 12 colour swatches (flex-sized circles), row 2 is the brush
-     sizes, Fill, Eraser, Undo and the Answers toggle; Start Over and
-     Save My Page ride in the Done row beside a wide Done button. */
+     work-batch182: two fixed rows (swatches, then the tools).
+     work-batch183: Robin's own sketch replaces the rows — ONE slim
+     row of five big icon buttons (Fill basket, colour dot, Undo,
+     pencil, eraser). The dot opens a pop-up with a rainbow grid of
+     30 crayons; the pencil opens a pop-up with the three brush
+     sizes as stroke squiggles. The Answers toggle rides in the
+     Done row (Start Over, Save, Answers, Done widest). */
   #drawTools{display:none; position:fixed; left:0; right:0; bottom:0; z-index:50;
     background:var(--panel); border-top:2px solid #EFE3C2;
     padding:8px 8px calc(8px + env(safe-area-inset-bottom)); margin:0;}
   #drawTools .trow{display:flex; flex-wrap:nowrap; gap:5px; align-items:center; width:100%;}
   #drawZoomHint{font-size:.78rem; color:#8A7A5F; margin:0 0 5px 2px;}
   #drawBar{margin-top:6px;}
-  #drawBar #drawAnswersBtn{font-size:.72rem;}
-  #drawBar .toolbtn{flex:1 1 auto; min-width:0; padding:6px 2px; font-size:.76rem;}
+  #drawBar .toolbtn.drawIconBtn{flex:1 1 0; min-width:0; min-height:52px; padding:4px 2px;
+    font-size:1.5rem; line-height:1; display:flex; align-items:center; justify-content:center;}
+  #drawColorDot{display:block; width:32px; height:32px; border-radius:50%;
+    background:#7B2D8B; border:3px solid #fff; box-shadow:0 0 0 2px #B9A77F;}
+  .drawPop{display:none; position:absolute; left:8px; right:8px; bottom:calc(100% + 8px); z-index:55;
+    background:var(--cream); border:2px solid var(--gold); border-radius:18px;
+    box-shadow:0 12px 40px rgba(0,0,0,.4); padding:12px;}
+  .drawPop.show{display:block;}
+  #drawSizePop.show{display:flex; gap:8px;}
+  .drawSizeOpt{flex:1 1 0; min-height:56px; padding:8px 6px; border-radius:12px;
+    border:2px solid var(--gold); background:#fff; color:var(--ink); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;}
+  .drawSizeOpt.on{background:var(--gold-soft);}
+  .drawSizeOpt svg{width:100%; max-width:64px; height:24px;}
   #drawDoneRow{display:flex; gap:8px; align-items:center; margin-top:6px;}
+  #drawDoneRow .toolbtn{font-size:.85rem; padding:6px 8px;}
+  #drawDoneRow #drawAnswersBtn{font-size:.72rem; padding:6px 6px;}
   #drawDone{flex:1 1 auto;}
   #drawBackdrop{display:none; position:fixed; inset:0; top:0; right:0; bottom:0; left:0; z-index:39; background:var(--cream);}
   #authorCoin{display:block; margin:18px auto 0; background:none; border:none; padding:0;
@@ -271,11 +286,11 @@
   .musicVolRow label{display:block; font-weight:700; font-size:.95rem;}
   .musicVolRow input[type="range"]{display:block; width:100%; height:44px; margin:0; accent-color:var(--gold); cursor:pointer;}
   #endGif{margin-left:auto; margin-right:auto;}
-  #drawPalette{display:flex; gap:6px; align-items:center; justify-content:center; width:100%;}
+  #drawPalette{display:grid; grid-template-columns:repeat(6, 1fr); gap:8px;}
   #drawTools .toolbtn{white-space:nowrap; min-height:44px;}
   #stage.fs{position:fixed; z-index:40; margin:0; border-radius:0; box-shadow:none;}
-  .swatch{flex:1 1 0; min-width:0; max-width:44px; aspect-ratio:1/1; height:auto; border-radius:50%; border:3px solid #fff; padding:0;
-    box-shadow:0 0 0 2px #B9A77F;}
+  .swatch{aspect-ratio:1/1; width:100%; height:auto; border-radius:10px; border:3px solid #fff; padding:0;
+    box-shadow:0 0 0 2px #B9A77F; cursor:pointer;}
   .swatch.on{box-shadow:0 0 0 3px var(--ink);}
   .toolbtn{min-height:48px; padding:6px 14px; border-radius:12px; border:2px solid var(--gold);
     background:#fff; color:var(--ink); font-weight:700; font-size:1rem;}
@@ -361,20 +376,26 @@
   <div id="drawBackdrop" aria-hidden="true"></div>
   <div id="drawTools">
     <div id="drawZoomHint">Pinch to zoom — make it bigger to color the small spots!</div>
-    <div id="drawPalette"></div>
     <div class="trow" id="drawBar">
-      <button class="toolbtn" id="drawSizeS" aria-pressed="false" aria-label="Small brush">Small</button>
-      <button class="toolbtn on" id="drawSizeM" aria-pressed="true" aria-label="Medium brush">Medium</button>
-      <button class="toolbtn" id="drawSizeL" aria-pressed="false" aria-label="Big brush">Big</button>
-      <button class="toolbtn" id="drawFillBtn" aria-pressed="false">&#129530; Fill</button>
-      <button class="toolbtn" id="drawEraser" aria-pressed="false">Eraser</button>
-      <button class="toolbtn" id="drawUndo">&#8630; Undo</button>
-      <button class="toolbtn" id="drawAnswersBtn" aria-expanded="false" style="display:none">&#128269; Answers</button>
+      <button class="toolbtn drawIconBtn" id="drawFillBtn" aria-pressed="false" aria-label="Fill">&#129530;</button>
+      <button class="toolbtn drawIconBtn" id="drawColorBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose a color. Current color: Purple"><span id="drawColorDot" aria-hidden="true"></span></button>
+      <button class="toolbtn drawIconBtn" id="drawUndo" aria-label="Undo">&#8630;</button>
+      <button class="toolbtn drawIconBtn on" id="drawPencilBtn" aria-haspopup="dialog" aria-expanded="false" aria-pressed="true" aria-label="Choose a brush size">&#9999;&#65039;</button>
+      <button class="toolbtn drawIconBtn" id="drawEraser" aria-pressed="false" aria-label="Eraser"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" focusable="false"><g transform="rotate(-18 12 12)"><rect x="3.5" y="8" width="17" height="9" rx="2" fill="#EF6FB0"/><rect x="3.5" y="8" width="6.5" height="9" rx="2" fill="#FFF7E0"/></g></svg></button>
     </div>
     <div id="drawDoneRow">
       <button class="toolbtn" id="drawClear">Start Over</button>
       <button class="toolbtn" id="drawSave" aria-label="Save My Page">&#128190; Save</button>
+      <button class="toolbtn" id="drawAnswersBtn" aria-expanded="false" style="display:none">&#128269; Answers</button>
       <button class="toolbtn" id="drawDone">&#10004; Done</button>
+    </div>
+    <div class="drawPop" id="drawColorPop" role="dialog" aria-label="Choose a color">
+      <div id="drawPalette"></div>
+    </div>
+    <div class="drawPop" id="drawSizePop" role="dialog" aria-label="Choose a brush size">
+      <button class="drawSizeOpt" id="drawSizeS" aria-pressed="false" aria-label="Small brush"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M4 15 C 11 6, 17 21, 24 11 C 31 3, 38 16, 44 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="drawSizeOpt on" id="drawSizeM" aria-pressed="true" aria-label="Medium brush"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M4 15 C 11 6, 17 21, 24 11 C 31 3, 38 16, 44 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></button>
+      <button class="drawSizeOpt" id="drawSizeL" aria-pressed="false" aria-label="Big brush"><svg viewBox="0 0 48 24" aria-hidden="true" focusable="false"><path d="M4 15 C 11 6, 17 21, 24 11 C 31 3, 38 16, 44 10" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></button>
     </div>
   </div>
 
@@ -1425,10 +1446,21 @@ var DRAW_FILL_EXCLUDE_SEED = { 43: [414, 477] };
    fill, so the letter and the lines show through. */
 var DRAW_GRID_41 = { x: 276, y: 334, cell: 78, cols: 9, rows: 9 };
 var drawSwipe = null;  /* word-find swipe in progress {id, color, lastX, lastY, cells, seen} */
+/* work-batch183: the palette grows from the original 12 crayons to
+   a rainbow grid of 30 (Robin's decision, 2026-12-10) — the first
+   12 keep their places, then 18 curated shades: more hues across
+   the spectrum, four skin tones, gold and silver. Every colour
+   renders through the same crayon multiply blend. */
 var DRAW_COLORS = ['#E23B3B', '#F28C28', '#FFD23F', '#3FA34D', '#2AB7CA', '#3B6FE0',
-                   '#7B2D8B', '#EF6FB0', '#8B5A2B', '#6B6B6B', '#222222', '#FFFFFF'];
+                   '#7B2D8B', '#EF6FB0', '#8B5A2B', '#6B6B6B', '#222222', '#FFFFFF',
+                   '#C1272D', '#FF7F50', '#FFB26B', '#FFD9B3', '#A6C838', '#8FE3B0',
+                   '#0E9594', '#6EC6E8', '#274690', '#B497E7', '#D6339E', '#E75480',
+                   '#FFE0BD', '#F1C27D', '#C68642', '#8D5524', '#D9A13B', '#C0C0C0'];
 var DRAW_COLOR_NAMES = ['Red', 'Orange', 'Yellow', 'Green', 'Turquoise', 'Blue',
-                        'Purple', 'Pink', 'Brown', 'Gray', 'Black', 'White'];
+                        'Purple', 'Pink', 'Brown', 'Gray', 'Black', 'White',
+                        'Crimson', 'Coral', 'Apricot', 'Peach', 'Lime', 'Mint',
+                        'Teal', 'Sky Blue', 'Navy', 'Lavender', 'Magenta', 'Rose',
+                        'Light Skin', 'Tan Skin', 'Medium Skin', 'Deep Skin', 'Gold', 'Silver'];
 var DRAW_SIZES = { drawSizeS: 8, drawSizeM: 16, drawSizeL: 30 };
 var drawPointers = {};  /* pointerId -> [clientX, clientY] for pointers down on the canvas */
 var drawPinch = null;   /* last pinch metrics {d, cx, cy} while two pointers are down */
@@ -1487,6 +1519,56 @@ function drawPinchUpdate(){
   drawPinch = { d: d, cx: cx, cy: cy };
 }
 
+/* work-batch183: the colour dot and the pencil open little pop-up
+   panels above the bar, following the book's music-panel pattern:
+   a .show class, aria-expanded on the trigger, an outside tap or
+   Escape closes, and choosing applies and closes. Focus moves to
+   the selected option when a pop-up opens and returns to its
+   trigger button when it closes by choice, toggle or Escape. */
+var drawPopTrigger = null;   /* the toolbar button that opened the open pop-up */
+function drawSyncTools(){
+  /* The pencil carries the brush's active state: it is lit whenever
+     the brush is the current tool (not filling, not erasing). */
+  var pb = document.getElementById('drawPencilBtn');
+  if (!pb) return;
+  var brush = !drawFill && !drawErase;
+  pb.classList.toggle('on', brush);
+  pb.setAttribute('aria-pressed', brush ? 'true' : 'false');
+}
+function drawSyncColorBtn(){
+  var dot = document.getElementById('drawColorDot');
+  if (dot) dot.style.background = drawColor;
+  var cb = document.getElementById('drawColorBtn');
+  if (cb){
+    var ci = DRAW_COLORS.indexOf(drawColor);
+    cb.setAttribute('aria-label', 'Choose a color. Current color: ' + (ci >= 0 ? DRAW_COLOR_NAMES[ci] : drawColor));
+  }
+}
+function drawPopHide(refocus){
+  var wasBtn = null;
+  [['drawColorPop', 'drawColorBtn'], ['drawSizePop', 'drawPencilBtn']].forEach(function(pair){
+    var p = document.getElementById(pair[0]);
+    if (p && p.classList.contains('show')) wasBtn = pair[1];
+    if (p) p.classList.remove('show');
+    var t = document.getElementById(pair[1]);
+    if (t) t.setAttribute('aria-expanded', 'false');
+  });
+  if (wasBtn && refocus) focusEl(document.getElementById(wasBtn));
+  drawPopTrigger = null;
+}
+function drawPopShow(popId, btnId){
+  var pop = document.getElementById(popId);
+  var btn = document.getElementById(btnId);
+  if (!pop || !btn) return;
+  if (pop.classList.contains('show')){ drawPopHide(true); return; }
+  drawPopHide(false);
+  pop.classList.add('show');
+  btn.setAttribute('aria-expanded', 'true');
+  drawPopTrigger = btn;
+  var sel = pop.querySelector ? (pop.querySelector('.on') || pop.querySelector('button')) : null;
+  focusEl(sel);
+}
+
 (function buildDrawTools(){
   var pal = document.getElementById('drawPalette');
   DRAW_COLORS.forEach(function(c, ci){
@@ -1506,6 +1588,9 @@ function drawPinchUpdate(){
         sw[i].classList.toggle('on', sw[i] === b);
         sw[i].setAttribute('aria-pressed', sw[i] === b ? 'true' : 'false');
       }
+      drawSyncColorBtn();
+      drawSyncTools();
+      drawPopHide(true);
     });
     pal.appendChild(b);
   });
@@ -1518,11 +1603,37 @@ function drawPinchUpdate(){
         kb.classList.toggle('on', k === id);
         kb.setAttribute('aria-pressed', k === id ? 'true' : 'false');
       });
+      drawSyncTools();
+      drawPopHide(true);
     });
   });
   var fillBtn = document.getElementById('drawFillBtn');
   if (fillBtn) fillBtn.addEventListener('click', function(){ drawFillSet(!drawFill); });
+  var colorBtn = document.getElementById('drawColorBtn');
+  if (colorBtn) colorBtn.addEventListener('click', function(){ drawPopShow('drawColorPop', 'drawColorBtn'); });
+  var pencilBtn = document.getElementById('drawPencilBtn');
+  if (pencilBtn) pencilBtn.addEventListener('click', function(){ drawPopShow('drawSizePop', 'drawPencilBtn'); });
+  drawSyncColorBtn();
+  drawSyncTools();
 })();
+
+if (document.addEventListener){
+  document.addEventListener('pointerdown', function(ev){
+    var t = ev && ev.target;
+    if (!t) return;
+    var cp = document.getElementById('drawColorPop');
+    var sp = document.getElementById('drawSizePop');
+    var anyShown = (cp && cp.classList.contains('show')) || (sp && sp.classList.contains('show'));
+    if (!anyShown) return;
+    if (cp && cp.contains && cp.contains(t)) return;
+    if (sp && sp.contains && sp.contains(t)) return;
+    if (drawPopTrigger && (t === drawPopTrigger || (drawPopTrigger.contains && drawPopTrigger.contains(t)))) return;
+    drawPopHide(false);
+  });
+  document.addEventListener('keydown', function(ev){
+    if (ev && ev.key === 'Escape') drawPopHide(true);
+  });
+}
 
 function drawFillSet(on){
   drawFill = !!on;
@@ -1535,6 +1646,7 @@ function drawFillSet(on){
   }
   var fb = document.getElementById('drawFillBtn');
   if (fb){ fb.classList.toggle('on', drawFill); fb.setAttribute('aria-pressed', drawFill ? 'true' : 'false'); }
+  drawSyncTools();
 }
 
 function drawKey(){ return PAGES[idx].book; }
@@ -1815,6 +1927,7 @@ function openDraw(){
   drawResetZoom();
   drawTap = null;
   drawSwipe = null;
+  drawPopHide(false);
   var fillBtn2 = document.getElementById('drawFillBtn');
   if (fillBtn2){
     var fillOff = !!DRAW_FILL_OFF[PAGES[idx].book];
@@ -1847,6 +1960,7 @@ function closeDraw(){
   drawCur = null;
   drawTap = null;
   drawSwipe = null;
+  drawPopHide(false);
   drawResetZoom();
   drawToolsEl.style.display = 'none';
   if (drawBackdropEl) drawBackdropEl.style.display = 'none';
@@ -1912,6 +2026,7 @@ document.getElementById('drawClear').addEventListener('click', function(){
     drawErase = !drawErase;
     eraserBtn.classList.toggle('on', drawErase);
     eraserBtn.setAttribute('aria-pressed', drawErase ? 'true' : 'false');
+    drawSyncTools();
   });
 })();
 function drawEvtPoint(e){
