@@ -27,6 +27,15 @@
   .pick .pname{font-weight:700; color:var(--brown); display:block; margin-top:8px; font-size:1.02rem;}
   .pick .pblurb{display:block; font-size:.88rem; margin-top:2px;}
   .pick[aria-pressed="true"]{border-color:var(--gold); box-shadow:0 4px 16px rgba(60,40,10,.25);}
+  .tabs{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;}
+  .tab{background:#fff; color:var(--brown); border:2px solid var(--gold); border-radius:999px;
+    font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:.98rem; padding:9px 18px;
+    min-height:44px; cursor:pointer;}
+  .tab[aria-pressed="true"]{background:var(--gold); color:#fff;}
+  .selectedpreview{text-align:center; margin-top:18px;}
+  .selectedpreview img{width:100%; max-width:300px; height:auto; border-radius:14px;
+    box-shadow:0 6px 22px rgba(60,40,10,.3); display:block; margin:0 auto;}
+  .selectedpreview .pvname{font-weight:700; color:var(--brown); font-size:1.1rem; margin:10px 0 0;}
   label{display:block; font-weight:700; color:var(--brown); margin:16px 0 6px;}
   label .opt{font-weight:400; font-style:italic; font-size:.9rem;}
   input[type="text"], textarea{width:100%; font:inherit; color:var(--ink); background:#fff;
@@ -74,7 +83,12 @@
 
   <section class="panel" aria-label="Choose a card">
     <h2>1. Pick your card</h2>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Card occasions"></div>
     <div class="picker" id="picker"></div>
+    <div class="selectedpreview" id="selectedpreview">
+      <img id="selectedimg" src="" alt="">
+      <p class="pvname" id="selectedname"></p>
+    </div>
   </section>
 
   <section class="panel" aria-label="Write your note">
@@ -114,7 +128,8 @@
     <div class="sharegrid">
       <a class="sharebtn" id="dl-video" href="#" download>Save the video</a>
       <a class="sharebtn" id="dl-front" href="#" download>Save the front picture</a>
-      <a class="sharebtn" id="dl-inside" href="#" download>Save the inside picture</a>
+      <a class="sharebtn" id="dl-inside-left" href="#" download>Save the inside left page</a>
+      <a class="sharebtn" id="dl-inside-right" href="#" download>Save the inside right page</a>
     </div>
     <p style="text-align:center; margin-bottom:2px;">Save the video, then attach it to any text or email. Your own words go in the message with it.</p>
     <p class="videocredit" id="videocredit"></p>
@@ -133,8 +148,18 @@
 <script>
 (function () {
   var picker = document.getElementById('picker');
+  var tabsBox = document.getElementById('tabs');
   var selected = Object.keys(CARDS)[0];
   var generated = false;
+  var pickBtns = {};
+
+  function updateSelectedPreview() {
+    var card = CARDS[selected];
+    var img = document.getElementById('selectedimg');
+    img.src = card.front;
+    img.alt = card.frontAlt;
+    document.getElementById('selectedname').textContent = card.name;
+  }
 
   Object.values(CARDS).forEach(function (card) {
     var b = document.createElement('button');
@@ -155,11 +180,40 @@
       selected = card.id;
       picker.querySelectorAll('.pick').forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
       b.setAttribute('aria-pressed', 'true');
+      updateSelectedPreview();
       updateVideoSection();
       if (generated) build();
     });
     picker.appendChild(b);
+    pickBtns[card.id] = b;
   });
+
+  // ---- Occasion tabs, built from the catalog ----
+  var occasions = [];
+  Object.values(CARDS).forEach(function (card) {
+    if (card.occasion && occasions.indexOf(card.occasion) === -1) occasions.push(card.occasion);
+  });
+  var activeTab = 'All';
+  function applyTab() {
+    tabsBox.querySelectorAll('.tab').forEach(function (t) {
+      t.setAttribute('aria-pressed', t.textContent === activeTab ? 'true' : 'false');
+    });
+    Object.values(CARDS).forEach(function (card) {
+      var show = activeTab === 'All' || card.occasion === activeTab;
+      pickBtns[card.id].style.display = show ? '' : 'none';
+    });
+  }
+  ['All'].concat(occasions).forEach(function (occ) {
+    var t = document.createElement('button');
+    t.type = 'button';
+    t.className = 'tab';
+    t.textContent = occ;
+    t.setAttribute('aria-pressed', occ === activeTab ? 'true' : 'false');
+    t.addEventListener('click', function () { activeTab = occ; applyTab(); });
+    tabsBox.appendChild(t);
+  });
+  applyTab();
+  updateSelectedPreview();
 
   var toEl = document.getElementById('to');
   var msgEl = document.getElementById('msg');
@@ -279,7 +333,8 @@
       vc.style.display = 'none';
     }
     document.getElementById('dl-front').href = card.front;
-    document.getElementById('dl-inside').href = card.inside;
+    document.getElementById('dl-inside-left').href = card.insideLeft;
+    document.getElementById('dl-inside-right').href = card.insideRight;
   }
   updateVideoSection();
 
