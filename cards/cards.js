@@ -59,6 +59,26 @@ const CARDS = {
     insideAlt: 'Inside of the birthday card: Arceneaux and Boudreaux with a slice of birthday cake. The words read, Another year older and still causing a ruckus. Laissez les bons temps rouler! Save me some cake!',
     backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
     emailSubject: 'A Louisiana Bayou Krewe birthday card for you'
+  },
+  christmas: {
+    id: 'christmas',
+    name: 'Bayou Little Christmas',
+    blurb: 'Pierre and Toulouse, a string of twinkle lights, and a pile of presents.',
+    front: 'img/christmas-front.jpg',
+    frontPlain: 'img/christmas-front-plain.jpg',
+    inside: 'img/christmas-inside.jpg',
+    back: 'img/card-back.jpg',
+    video: 'video/bayou-little-christmas-flip.mp4',
+    videos: {
+      none: 'video/bayou-little-christmas-flip.mp4',
+      bumbly: 'video/bayou-little-christmas-flip-bumbly.mp4',
+      saints: 'video/bayou-little-christmas-flip-saints.mp4',
+      musicbox: 'video/bayou-little-christmas-flip-musicbox.mp4'
+    },
+    frontAlt: 'Christmas card front: Pierre the pelican in a Santa hat, wrapped in Christmas lights, and Toulouse the turtle beside a pile of wrapped presents on a dock at sunset. The words read, Have Yourself a Bayou Little Christmas.',
+    insideAlt: 'Inside of the Christmas card: Pierre and Toulouse wrapped in Christmas lights. The words read, Joyeux Noël, cher! May your gumbo be hot and your gifts overflow, and may your dear relatives know when to go!',
+    backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
+    emailSubject: 'A Louisiana Bayou Krewe Christmas card for you'
   }
 };
 
