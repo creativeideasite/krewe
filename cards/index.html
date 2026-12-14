@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a Card · The Louisiana Bayou Krewe</title>
+<meta name="description" content="Send a Louisiana Bayou Krewe greeting card by text or email. Pick a card, write your note, and share the link.">
+<meta name="theme-color" content="#38205E">
+<style>
+  :root{ --cream:#FFF7E0; --paper:#FFFDF6; --gold:#C89E54; --ink:#33261F; --brown:#4A3205; --line:#EFE3C2; }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--cream); color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif; line-height:1.55;}
+  html,body{overflow-x:hidden;}
+  .wrap{max-width:680px; margin:0 auto; padding:24px 18px 48px;}
+  header{text-align:center; padding:14px 0 4px;}
+  .series{letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--brown); font-weight:700;}
+  h1{font-size:1.9rem; margin:.3em 0 .1em; color:var(--brown); line-height:1.2;}
+  .tagline{font-style:italic; margin:.35em 0 0; font-size:1.1rem;}
+  .panel{background:var(--paper); border:2px solid var(--line); border-radius:22px;
+    padding:22px; margin:20px 0; box-shadow:0 8px 28px rgba(60,40,10,.14);}
+  h2{color:var(--brown); font-size:1.3rem; margin:.1em 0 .5em;}
+  .picker{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px;}
+  .pick{border:3px solid var(--line); border-radius:16px; background:#fff; padding:10px;
+    cursor:pointer; text-align:center; font-family:inherit; color:var(--ink); width:100%;}
+  .pick img{width:100%; height:auto; border-radius:10px; display:block;}
+  .pick .pname{font-weight:700; color:var(--brown); display:block; margin-top:8px; font-size:1.02rem;}
+  .pick .pblurb{display:block; font-size:.88rem; margin-top:2px;}
+  .pick[aria-pressed="true"]{border-color:var(--gold); box-shadow:0 4px 16px rgba(60,40,10,.25);}
+  label{display:block; font-weight:700; color:var(--brown); margin:16px 0 6px;}
+  label .opt{font-weight:400; font-style:italic; font-size:.9rem;}
+  input[type="text"], textarea{width:100%; font:inherit; color:var(--ink); background:#fff;
+    border:2px solid var(--line); border-radius:12px; padding:12px 14px;}
+  input[type="text"]:focus, textarea:focus{outline:3px solid var(--gold); outline-offset:1px;}
+  textarea{min-height:110px; resize:vertical;}
+  .counter{text-align:right; font-size:.88rem; color:var(--brown); margin-top:4px;}
+  .tunes{display:flex; flex-direction:column; gap:10px; margin-top:6px;}
+  .tune{display:flex; align-items:center; gap:12px; background:#fff; border:2px solid var(--line);
+    border-radius:14px; padding:10px 14px;}
+  .tune.sel{border-color:var(--gold); box-shadow:0 3px 12px rgba(60,40,10,.18);}
+  .tune input[type="radio"]{width:22px; height:22px; flex:0 0 auto; accent-color:var(--gold); cursor:pointer;}
+  .tune .tinfo{flex:1; min-width:0;}
+  .tune .tname{display:block; font-weight:700; color:var(--brown); cursor:pointer;}
+  .tune .tcredit{display:block; font-size:.8rem; color:var(--brown); margin-top:2px;}
+  .previewbtn{flex:0 0 auto; background:var(--cream); color:var(--brown); border:2px solid var(--gold);
+    border-radius:999px; font-weight:700; font-family:Arial,Helvetica,sans-serif; font-size:.92rem;
+    padding:9px 16px; min-height:44px; cursor:pointer;}
+  .videocredit{text-align:center; font-size:.82rem; color:var(--brown); margin:10px 0 0; display:none;}
+  .bigbtn{display:block; width:100%; background:var(--gold); color:#fff; border:none; cursor:pointer;
+    font-size:1.2rem; font-weight:700; padding:16px 20px; border-radius:999px; margin:20px 0 4px;
+    box-shadow:0 5px 16px rgba(60,40,10,.3); font-family:Arial,Helvetica,sans-serif; min-height:56px;}
+  .bigbtn:active{transform:translateY(1px);}
+  #result{display:none;}
+  #linkbox{word-break:break-all; background:var(--cream); border:2px solid var(--line);
+    border-radius:12px; padding:12px 14px; font-size:.92rem;}
+  .sharegrid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;}
+  .sharebtn{display:flex; align-items:center; justify-content:center; text-align:center;
+    background:#fff; color:var(--brown); border:2px solid var(--gold); text-decoration:none;
+    font-weight:700; padding:14px 10px; border-radius:999px; font-family:Arial,Helvetica,sans-serif;
+    font-size:1.02rem; min-height:56px; cursor:pointer;}
+  .note{font-size:.95rem; background:var(--cream); border:2px solid var(--line); border-radius:16px;
+    padding:14px 18px; margin:20px 0;}
+  footer{text-align:center; font-size:.92rem; color:var(--brown); margin-top:28px;}
+  footer a{color:#1A5FB4;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="series">The Louisiana Bayou Krewe · Greeting Cards</p>
+    <h1>Send a Louisiana Bayou Krewe card</h1>
+    <p class="tagline">Pick a card, write a little note, and send it on its way by text or email.</p>
+  </header>
+
+  <section class="panel" aria-label="Choose a card">
+    <h2>1. Pick your card</h2>
+    <div class="picker" id="picker"></div>
+  </section>
+
+  <section class="panel" aria-label="Write your note">
+    <h2>2. Write your note</h2>
+    <form id="cardform">
+      <label for="to">To <span class="opt">(optional, the name on the card)</span></label>
+      <input type="text" id="to" maxlength="60" autocomplete="off" placeholder="Who is this card for?">
+      <label for="msg">Your message</label>
+      <textarea id="msg" maxlength="280" placeholder="Write the note you would tuck inside the card."></textarea>
+      <div class="counter"><span id="count">0</span> / 280</div>
+      <label for="from">From</label>
+      <input type="text" id="from" maxlength="60" autocomplete="off" placeholder="Your name, so they know who sent it">
+      <label id="tuneslabel">Pick the music <span class="opt">(tap Play to hear each one)</span></label>
+      <div class="tunes" id="tunes" role="radiogroup" aria-labelledby="tuneslabel"></div>
+      <button type="submit" class="bigbtn">Make my card link</button>
+    </form>
+  </section>
+
+  <section class="panel" id="result" aria-label="Your card link">
+    <h2>3. Send it on its way</h2>
+    <p>Your card is ready. Send this link to your person, and the card opens right in their browser, front, inside, and back, just like flipping through the real thing.</p>
+    <div id="linkbox"></div>
+    <div class="sharegrid">
+      <a class="sharebtn" id="smsbtn" href="#">Text it</a>
+      <a class="sharebtn" id="mailbtn" href="#">Email it</a>
+      <button type="button" class="sharebtn" id="copybtn">Copy link</button>
+      <button type="button" class="sharebtn" id="sharebtn">Share</button>
+    </div>
+    <p id="copied" style="display:none; text-align:center; font-weight:700; color:var(--brown);">Link copied. Paste it anywhere you like.</p>
+  </section>
+
+  <section class="panel" aria-label="Send as a video instead">
+    <h2>Or send it as a video, no link needed</h2>
+    <p>Some folks are shy about opening links, and that is just fine. This little video flips through the whole card, front, inside, and back, and it can ride along in any text or email as a plain attachment.</p>
+    <video id="flipvideo" controls playsinline preload="metadata"
+      style="width:100%; max-width:420px; display:block; margin:14px auto; border-radius:16px; box-shadow:0 6px 22px rgba(60,40,10,.3);"></video>
+    <div class="sharegrid">
+      <a class="sharebtn" id="dl-video" href="#" download>Save the video</a>
+      <a class="sharebtn" id="dl-front" href="#" download>Save the front picture</a>
+      <a class="sharebtn" id="dl-inside" href="#" download>Save the inside picture</a>
+    </div>
+    <p style="text-align:center; margin-bottom:2px;">Save the video, then attach it to any text or email. Your own words go in the message with it.</p>
+    <p class="videocredit" id="videocredit"></p>
+  </section>
+
+  <div class="note">
+    <p style="margin:0;">One honest little note: your message travels inside the link itself. Nothing is stored, and anyone with the link can open the card, just like handing someone the envelope.</p>
+  </div>
+
+  <footer>
+    <p><a href="https://krewe.creativeideasite.com">More from the Louisiana Bayou Krewe</a></p>
+  </footer>
+</div>
+
+<script src="cards.js"></script>
+<script>
+(function () {
+  var picker = document.getElementById('picker');
+  var selected = Object.keys(CARDS)[0];
+  var generated = false;
+
+  Object.values(CARDS).forEach(function (card) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pick';
+    b.setAttribute('aria-pressed', card.id === selected ? 'true' : 'false');
+    var img = document.createElement('img');
+    img.src = card.front;
+    img.alt = card.frontAlt;
+    var n = document.createElement('span');
+    n.className = 'pname';
+    n.textContent = card.name;
+    var bl = document.createElement('span');
+    bl.className = 'pblurb';
+    bl.textContent = card.blurb;
+    b.appendChild(img); b.appendChild(n); b.appendChild(bl);
+    b.addEventListener('click', function () {
+      selected = card.id;
+      picker.querySelectorAll('.pick').forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      updateVideoSection();
+      if (generated) build();
+    });
+    picker.appendChild(b);
+  });
+
+  var toEl = document.getElementById('to');
+  var msgEl = document.getElementById('msg');
+  var fromEl = document.getElementById('from');
+  var countEl = document.getElementById('count');
+
+  // ---- Music picker ----
+  var selectedTune = 'none';
+  var tunesBox = document.getElementById('tunes');
+  var previewAudio = new Audio();
+  var previewId = null;
+  var previewBtns = {};
+
+  function stopPreview() {
+    previewAudio.pause();
+    if (previewId && previewBtns[previewId]) {
+      previewBtns[previewId].textContent = 'Play';
+      previewBtns[previewId].setAttribute('aria-pressed', 'false');
+    }
+    previewId = null;
+  }
+  previewAudio.addEventListener('ended', stopPreview);
+
+  Object.values(TUNES).forEach(function (tune) {
+    var row = document.createElement('div');
+    row.className = 'tune' + (tune.id === selectedTune ? ' sel' : '');
+    row.id = 'tune-row-' + tune.id;
+
+    var radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'tune';
+    radio.value = tune.id;
+    radio.id = 'tune-' + tune.id;
+    radio.checked = tune.id === selectedTune;
+    radio.addEventListener('change', function () {
+      if (!radio.checked) return;
+      selectedTune = tune.id;
+      stopPreview();
+      tunesBox.querySelectorAll('.tune').forEach(function (r) { r.classList.remove('sel'); });
+      row.classList.add('sel');
+      updateVideoSection();
+      if (generated) build();
+    });
+
+    var info = document.createElement('div');
+    info.className = 'tinfo';
+    var name = document.createElement('label');
+    name.className = 'tname';
+    name.setAttribute('for', 'tune-' + tune.id);
+    name.style.margin = '0';
+    name.textContent = tune.pickLabel;
+    info.appendChild(name);
+    if (tune.credit) {
+      var credit = document.createElement('span');
+      credit.className = 'tcredit';
+      credit.textContent = tune.credit;
+      info.appendChild(credit);
+    }
+    row.appendChild(radio);
+    row.appendChild(info);
+
+    if (tune.file) {
+      var pb = document.createElement('button');
+      pb.type = 'button';
+      pb.className = 'previewbtn';
+      pb.textContent = 'Play';
+      pb.setAttribute('aria-pressed', 'false');
+      pb.setAttribute('aria-label', 'Play a preview of ' + tune.name);
+      previewBtns[tune.id] = pb;
+      pb.addEventListener('click', function () {
+        if (previewId === tune.id) { stopPreview(); return; }
+        stopPreview();
+        previewAudio.src = tune.file;
+        var p = previewAudio.play();
+        if (p && p.catch) p.catch(function () {});
+        previewId = tune.id;
+        pb.textContent = 'Stop';
+        pb.setAttribute('aria-pressed', 'true');
+      });
+      row.appendChild(pb);
+    }
+    tunesBox.appendChild(row);
+  });
+
+  msgEl.addEventListener('input', function () {
+    countEl.textContent = msgEl.value.length;
+    if (generated) build();
+  });
+  [toEl, fromEl].forEach(function (el) {
+    el.addEventListener('input', function () { if (generated) build(); });
+  });
+
+  var currentLink = '';
+
+  function videoFor(card, tuneId) {
+    if (card.videos && card.videos[tuneId]) return card.videos[tuneId];
+    return card.video;
+  }
+
+  function updateVideoSection() {
+    var card = CARDS[selected];
+    var tune = TUNES[selectedTune] || TUNES.none;
+    var vid = document.getElementById('flipvideo');
+    var vsrc = videoFor(card, selectedTune);
+    vid.src = vsrc;
+    vid.poster = card.front;
+    var dl = document.getElementById('dl-video');
+    dl.href = vsrc;
+    dl.textContent = selectedTune === 'none'
+      ? 'Save the video (no music)'
+      : 'Save the video (with ' + tune.videoLabel + ')';
+    var vc = document.getElementById('videocredit');
+    if (tune.credit) {
+      vc.textContent = tune.credit;
+      vc.style.display = 'block';
+    } else {
+      vc.style.display = 'none';
+    }
+    document.getElementById('dl-front').href = card.front;
+    document.getElementById('dl-inside').href = card.inside;
+  }
+  updateVideoSection();
+
+  function build() {
+    var card = CARDS[selected];
+    var base = new URL('view.html', window.location.href).href;
+    var params = new URLSearchParams();
+    params.set('c', selected);
+    var to = toEl.value.trim(), msg = msgEl.value.trim(), from = fromEl.value.trim();
+    if (to) params.set('t', b64urlEncode(to));
+    if (msg) params.set('m', b64urlEncode(msg));
+    if (from) params.set('f', b64urlEncode(from));
+    if (selectedTune !== 'none') params.set('s', selectedTune);
+    currentLink = base + '?' + params.toString();
+    document.getElementById('linkbox').textContent = currentLink;
+
+    var shareText = 'I sent you a Louisiana Bayou Krewe card. Tap the link to open it: ';
+    document.getElementById('smsbtn').href = 'sms:?&body=' + encodeURIComponent(shareText + currentLink);
+    document.getElementById('mailbtn').href = 'mailto:?subject=' +
+      encodeURIComponent(card.emailSubject) + '&body=' +
+      encodeURIComponent(shareText + '\n\n' + currentLink);
+    document.getElementById('result').style.display = 'block';
+    generated = true;
+  }
+
+  document.getElementById('cardform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    build();
+    document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('copybtn').addEventListener('click', function () {
+    var done = function () {
+      var c = document.getElementById('copied');
+      c.style.display = 'block';
+      setTimeout(function () { c.style.display = 'none'; }, 3000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(currentLink).then(done, function () { fallbackCopy(done); });
+    } else { fallbackCopy(done); }
+  });
+
+  function fallbackCopy(done) {
+    var ta = document.createElement('textarea');
+    ta.value = currentLink;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+
+  var shareBtn = document.getElementById('sharebtn');
+  if (navigator.share) {
+    shareBtn.addEventListener('click', function () {
+      navigator.share({
+        title: 'A Louisiana Bayou Krewe card for you',
+        text: 'I sent you a Louisiana Bayou Krewe card. Tap the link to open it.',
+        url: currentLink
+      }).catch(function () {});
+    });
+  } else {
+    shareBtn.style.display = 'none';
+  }
+})();
+</script>
+</body>
+</html>

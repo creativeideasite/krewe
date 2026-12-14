@@ -1,0 +1,84 @@
+// Louisiana Bayou Krewe e-card data and link helpers.
+// To add a card: drop its images in img/ and add one entry to CARDS.
+// To add a tune: drop its mp3 in audio/ and add one entry to TUNES.
+
+// The music a sender can tuck into a card. The id rides in the card
+// link as the "s" value. A link with no "s" value means No music.
+const TUNES = {
+  none: {
+    id: 'none',
+    name: 'No music',
+    pickLabel: 'No music, just the card',
+    videoLabel: 'no music',
+    file: null,
+    credit: null
+  },
+  bumbly: {
+    id: 'bumbly',
+    name: 'Bumbly March',
+    pickLabel: 'Bumbly March, a cheerful little parade tune',
+    videoLabel: 'Bumbly March',
+    file: 'audio/bumbly.mp3',
+    credit: 'Music: "Bumbly March" by Kevin MacLeod (incompetech.com)'
+  },
+  saints: {
+    id: 'saints',
+    name: 'When the Saints',
+    pickLabel: 'When the Saints, bright brass band',
+    videoLabel: 'When the Saints',
+    file: 'audio/saints.mp3',
+    credit: null
+  },
+  musicbox: {
+    id: 'musicbox',
+    name: 'Music Box Happy Birthday',
+    pickLabel: 'Music Box Happy Birthday, soft and sweet',
+    videoLabel: 'music box Happy Birthday',
+    file: 'audio/musicbox.mp3',
+    credit: null
+  }
+};
+
+const CARDS = {
+  birthday: {
+    id: 'birthday',
+    name: 'Snappy Birthday',
+    blurb: 'Arceneaux and Boudreaux, a birthday cake, and a whole lot of snap.',
+    front: 'img/birthday-front.jpg',
+    frontPlain: 'img/birthday-front-plain.jpg',
+    inside: 'img/birthday-inside.jpg',
+    back: 'img/card-back.jpg',
+    video: 'video/snappy-birthday-flip.mp4',
+    videos: {
+      none: 'video/snappy-birthday-flip.mp4',
+      bumbly: 'video/snappy-birthday-flip-bumbly.mp4',
+      saints: 'video/snappy-birthday-flip-saints.mp4',
+      musicbox: 'video/snappy-birthday-flip-musicbox.mp4'
+    },
+    frontAlt: 'Birthday card front: Arceneaux the alligator and Boudreaux the crab on a dock at sunset with a birthday cake. The words read, Have a Snappy Birthday, Cher!',
+    insideAlt: 'Inside of the birthday card: Arceneaux and Boudreaux with a slice of birthday cake. The words read, Another year older and still causing a ruckus. Laissez les bons temps rouler! Save me some cake!',
+    backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
+    emailSubject: 'A Louisiana Bayou Krewe birthday card for you'
+  }
+};
+
+// Encode a string as base64url of its UTF-8 bytes, so apostrophes,
+// ampersands and emoji all survive the trip inside a link.
+function b64urlEncode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+// Decode base64url back to a string. Returns null if the value is not valid.
+function b64urlDecode(str) {
+  try {
+    const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  } catch (e) {
+    return null;
+  }
+}
