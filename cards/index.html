@@ -378,7 +378,7 @@
 
   function build() {
     var card = CARDS[selected];
-    var base = new URL('view.html', window.location.href).href;
+    var base = new URL(card.viewPage || 'view.html', window.location.href).href;
     var params = new URLSearchParams();
     params.set('c', selected);
     var to = toEl.value.trim(), msg = msgEl.value.trim(), from = fromEl.value.trim();

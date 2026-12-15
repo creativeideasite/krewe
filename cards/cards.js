@@ -43,6 +43,7 @@ const CARDS = {
   birthday: {
     id: 'birthday',
     name: 'Snappy Birthday',
+    viewPage: 'view.html',
     occasion: 'Birthday',
     blurb: 'Arceneaux and Boudreaux, a birthday cake, and a whole lot of snap.',
     front: 'img/birthday-front.jpg',
@@ -66,6 +67,7 @@ const CARDS = {
   christmas: {
     id: 'christmas',
     name: 'Bayou Little Christmas',
+    viewPage: 'view-christmas.html',
     occasion: 'Christmas',
     blurb: 'Pierre and Toulouse, a string of twinkle lights, and a pile of presents.',
     front: 'img/christmas-front.jpg',
