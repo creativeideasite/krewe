@@ -21,6 +21,7 @@
     padding:22px; margin:20px 0; box-shadow:0 8px 28px rgba(60,40,10,.14);}
   h2{color:var(--brown); font-size:1.3rem; margin:.1em 0 .5em;}
   .picker{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px;}
+  @media (max-width:560px){ .picker{grid-template-columns:repeat(2,1fr); gap:12px;} }
   .pick{border:3px solid var(--line); border-radius:16px; background:#fff; padding:10px;
     cursor:pointer; text-align:center; font-family:inherit; color:var(--ink); width:100%;}
   .pick img{width:100%; height:auto; border-radius:10px; display:block;}
@@ -32,10 +33,6 @@
     font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:.98rem; padding:9px 18px;
     min-height:44px; cursor:pointer;}
   .tab[aria-pressed="true"]{background:var(--gold); color:#fff;}
-  .selectedpreview{text-align:center; margin-top:18px;}
-  .selectedpreview img{width:100%; max-width:300px; height:auto; border-radius:14px;
-    box-shadow:0 6px 22px rgba(60,40,10,.3); display:block; margin:0 auto;}
-  .selectedpreview .pvname{font-weight:700; color:var(--brown); font-size:1.1rem; margin:10px 0 0;}
   label{display:block; font-weight:700; color:var(--brown); margin:16px 0 6px;}
   label .opt{font-weight:400; font-style:italic; font-size:.9rem;}
   input[type="text"], textarea{width:100%; font:inherit; color:var(--ink); background:#fff;
@@ -85,10 +82,6 @@
     <h2>1. Pick your card</h2>
     <div class="tabs" id="tabs" role="tablist" aria-label="Card occasions"></div>
     <div class="picker" id="picker"></div>
-    <div class="selectedpreview" id="selectedpreview">
-      <img id="selectedimg" src="" alt="">
-      <p class="pvname" id="selectedname"></p>
-    </div>
   </section>
 
   <section class="panel" aria-label="Write your note">
@@ -153,14 +146,6 @@
   var generated = false;
   var pickBtns = {};
 
-  function updateSelectedPreview() {
-    var card = CARDS[selected];
-    var img = document.getElementById('selectedimg');
-    img.src = card.front;
-    img.alt = card.frontAlt;
-    document.getElementById('selectedname').textContent = card.name;
-  }
-
   Object.values(CARDS).forEach(function (card) {
     var b = document.createElement('button');
     b.type = 'button';
@@ -180,7 +165,6 @@
       selected = card.id;
       picker.querySelectorAll('.pick').forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
       b.setAttribute('aria-pressed', 'true');
-      updateSelectedPreview();
       updateVideoSection();
       if (generated) build();
     });
@@ -213,7 +197,6 @@
     tabsBox.appendChild(t);
   });
   applyTab();
-  updateSelectedPreview();
 
   var toEl = document.getElementById('to');
   var msgEl = document.getElementById('msg');
