@@ -28,7 +28,6 @@
   .pick .pname{font-weight:700; color:var(--brown); display:block; margin-top:8px; font-size:1.02rem;}
   .pick .pblurb{display:block; font-size:.88rem; margin-top:2px;}
   .pick[aria-pressed="true"]{border-color:var(--gold); box-shadow:0 4px 16px rgba(60,40,10,.25);}
-  .subline{font-style:italic; color:var(--brown); font-size:1.08rem; margin:0 0 14px;}
   .tabs{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;}
   .tab{background:#fff; color:var(--brown); border:2px solid var(--gold); border-radius:999px;
     font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:.98rem; padding:9px 18px;
@@ -80,8 +79,7 @@
   </header>
 
   <section class="panel" aria-label="Choose a card">
-    <h2>1. Pick your card</h2>
-    <p class="subline">Or scroll down to customize</p>
+    <h2>1. Pick your card and scroll down to customize</h2>
     <div class="tabs" id="tabs" role="tablist" aria-label="Card occasions"></div>
     <div class="picker" id="picker"></div>
   </section>
