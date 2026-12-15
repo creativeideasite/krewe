@@ -119,12 +119,12 @@
     <video id="flipvideo" controls playsinline preload="metadata"
       style="width:100%; max-width:420px; display:block; margin:14px auto; border-radius:16px; box-shadow:0 6px 22px rgba(60,40,10,.3);"></video>
     <div class="sharegrid">
-      <a class="sharebtn" id="dl-video" href="#" download>Save the video</a>
-      <a class="sharebtn" id="dl-front" href="#" download>Save the front picture</a>
-      <a class="sharebtn" id="dl-inside-left" href="#" download>Save the inside left page</a>
-      <a class="sharebtn" id="dl-inside-right" href="#" download>Save the inside right page</a>
+      <button type="button" class="sharebtn" id="dl-video">Share the video</button>
+      <button type="button" class="sharebtn" id="dl-front">Share the front picture</button>
+      <button type="button" class="sharebtn" id="dl-inside-left">Share the inside left page</button>
+      <button type="button" class="sharebtn" id="dl-inside-right">Share the inside right page</button>
     </div>
-    <p style="text-align:center; margin-bottom:2px;">Save the video, then attach it to any text or email. Your own words go in the message with it.</p>
+    <p style="text-align:center; margin-bottom:2px;">Tap share, then pick Messages or Mail, and it rides along as the attachment. Your own words go in the message with it.</p>
     <p class="videocredit" id="videocredit"></p>
   </section>
 
@@ -296,6 +296,8 @@
     return card.video;
   }
 
+  var shareUrls = { video: '', front: '', insideLeft: '', insideRight: '' };
+
   function updateVideoSection() {
     var card = CARDS[selected];
     var tune = TUNES[selectedTune] || TUNES.none;
@@ -303,11 +305,11 @@
     var vsrc = videoFor(card, selectedTune);
     vid.src = vsrc;
     vid.poster = card.front;
+    shareUrls.video = vsrc;
     var dl = document.getElementById('dl-video');
-    dl.href = vsrc;
     dl.textContent = selectedTune === 'none'
-      ? 'Save the video (no music)'
-      : 'Save the video (with ' + tune.videoLabel + ')';
+      ? 'Share the video (no music)'
+      : 'Share the video (with ' + tune.videoLabel + ')';
     var vc = document.getElementById('videocredit');
     if (tune.credit) {
       vc.textContent = tune.credit;
@@ -315,11 +317,51 @@
     } else {
       vc.style.display = 'none';
     }
-    document.getElementById('dl-front').href = card.front;
-    document.getElementById('dl-inside-left').href = card.insideLeft;
-    document.getElementById('dl-inside-right').href = card.insideRight;
+    shareUrls.front = card.front;
+    shareUrls.insideLeft = card.insideLeft;
+    shareUrls.insideRight = card.insideRight;
   }
   updateVideoSection();
+
+  // ---- Share the video and pictures as files, so the sender can pick
+  // Messages or Mail (or Save Video) right from the share sheet. On a
+  // browser that cannot share files, fall back to a plain download. ----
+  var shareBusy = false;
+  function downloadFile(url, filename) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+  function shareFile(url, mimeType) {
+    if (shareBusy) return;
+    var filename = url.split('/').pop();
+    if (!navigator.canShare || typeof fetch !== 'function' || typeof File !== 'function') {
+      downloadFile(url, filename);
+      return;
+    }
+    shareBusy = true;
+    fetch(url).then(function (res) { return res.blob(); }).then(function (blob) {
+      var file = new File([blob], filename, { type: mimeType });
+      if (navigator.canShare({ files: [file] })) {
+        // A sender who closes the share sheet has only changed their
+        // mind, so a cancelled share ends quietly with no complaint.
+        return navigator.share({ files: [file] }).then(function () {}, function () {});
+      }
+      downloadFile(url, filename);
+      return null;
+    }).catch(function () {
+      downloadFile(url, filename);
+    }).then(function () {
+      shareBusy = false;
+    });
+  }
+  document.getElementById('dl-video').addEventListener('click', function () { shareFile(shareUrls.video, 'video/mp4'); });
+  document.getElementById('dl-front').addEventListener('click', function () { shareFile(shareUrls.front, 'image/jpeg'); });
+  document.getElementById('dl-inside-left').addEventListener('click', function () { shareFile(shareUrls.insideLeft, 'image/jpeg'); });
+  document.getElementById('dl-inside-right').addEventListener('click', function () { shareFile(shareUrls.insideRight, 'image/jpeg'); });
 
   function build() {
     var card = CARDS[selected];
