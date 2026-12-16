@@ -1463,6 +1463,13 @@ var drawTap = null;      /* pending bucket tap {id, cx, cy, t, x, y} */
 var drawMasks = {};      /* book -> {w, h, wall, lum}: the sheet's line mask, built lazily */
 var drawExclusions = {}; /* book -> Uint8Array: Robin's no-fill region for that page */
 var DRAW_FILL_OFF = { 39: true };
+/* work-batch186 (Robin, 2026-12-16): the colouring pages open with
+   the fill bucket already active, so a child's first tap fills a
+   shape: HP-33 (Claude and Beau), HP-37 (Painted Pecan), HP-45
+   (Rubber Chicken), HP-47 (Wagon). HP-39 stays in DRAW_FILL_OFF
+   (decided with Robin: the bucket was not effective on the sights
+   page), and the maze (HP-43) still opens on the pencil. */
+var DRAW_FILL_DEFAULT = { 33: true, 37: true, 45: true, 47: true };
 var DRAW_FILL_EXCLUDE_SEED = { 43: [414, 477] };
 /* work-batch118: on the word find (HP-41) the bucket also works as a
    swipe — drag across a word and every letter box the finger crosses
@@ -2076,6 +2083,9 @@ function openDraw(){
     if (erMaze){ erMaze.classList.remove('on'); erMaze.setAttribute('aria-pressed', 'false'); }
     drawFillSet(false);
   }
+  /* work-batch186: the colouring pages (DRAW_FILL_DEFAULT) open with
+     the bucket active instead, whatever tool was used last. */
+  if (DRAW_FILL_DEFAULT[PAGES[idx].book]) drawFillSet(true);
   drawOpen = true;
   pagePickerEl.disabled = true;
   drawCanvas.style.display = 'block';
