@@ -277,7 +277,7 @@ const CARDS = {
     id: 'omisoka',
     name: '\u014Cmisoka',
     viewPage: 'view-omisoka.html',
-    occasion: ['\u014Cmisoka', "New Year's Eve"],
+    occasion: ['\u014Cmisoka', 'New Year\u2019s Eve'],
     blurb: 'Remy and Pierre, warm soba noodles and a peaceful end to the year.',
     front: 'img/omisoka-front.jpg',
     frontPlain: 'img/omisoka-front-plain.jpg',
