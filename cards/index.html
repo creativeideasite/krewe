@@ -96,7 +96,7 @@
     <div class="picker" id="picker"></div>
   </section>
 
-  <section class="panel" aria-label="Write your note">
+  <section class="panel" id="customize" aria-label="Write your note">
     <h2>2. Write your note</h2>
     <form id="cardform">
       <label for="to">To <span class="opt">(optional, the name on the card)</span></label>
@@ -180,6 +180,7 @@
       b.setAttribute('aria-pressed', 'true');
       updateVideoSection();
       if (generated) build();
+      document.getElementById('customize').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     picker.appendChild(b);
     pickBtns[card.id] = b;
