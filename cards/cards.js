@@ -298,6 +298,56 @@ const CARDS = {
     backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
     emailSubject: 'A Louisiana Bayou Krewe \u014Cmisoka card for you'
   },
+  sympathy: {
+    id: 'sympathy',
+    name: 'Sympathy',
+    viewPage: 'view-sympathy.html',
+    occasion: 'Sympathy',
+    blurb: 'Toulouse and Pierre, a quiet sunset on the water.',
+    front: 'img/sympathy-front.jpg',
+    frontPlain: 'img/sympathy-front-plain.jpg',
+    insideLeft: 'img/sympathy-inside-left.jpg',
+    insideRight: 'img/sympathy-inside-right.jpg',
+    back: 'img/sympathy-back.jpg',
+    video: 'video/sympathy-flip.mp4',
+    videos: {
+      none: 'video/sympathy-flip.mp4',
+      bumbly: 'video/sympathy-flip-bumbly.mp4',
+      saints: 'video/sympathy-flip-saints.mp4',
+      musicbox: 'video/sympathy-flip-musicbox.mp4',
+      gentle: 'video/sympathy-flip-gentle.mp4'
+    },
+    frontAlt: 'Sympathy card front: Toulouse the turtle in his flower straw hat leaning against Pierre the pelican on a log by the water at sunset, purple irises in the foreground. The words read, Holding You Close in My Heart.',
+    insideLeftAlt: 'Inside of the Sympathy card, left page: purple irises and water lilies beside a wooden dock post at the water\u2019s edge.',
+    insideRightAlt: 'Inside of the Sympathy card, right page. The words read, There are no words that can ease the sadness of losing someone so dear. Wishing you comfort in the memories you hold close and peace in the days ahead.',
+    backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
+    emailSubject: 'A Louisiana Bayou Krewe Sympathy card for you'
+  },
+  friendship: {
+    id: 'friendship',
+    name: 'Friendship',
+    viewPage: 'view-friendship.html',
+    occasion: 'Friendship',
+    blurb: 'Beau and Claude, side by side on the dock.',
+    front: 'img/friendship-front.jpg',
+    frontPlain: 'img/friendship-front-plain.jpg',
+    insideLeft: 'img/friendship-inside-left.jpg',
+    insideRight: 'img/friendship-inside-right.jpg',
+    back: 'img/friendship-back.jpg',
+    video: 'video/friendship-flip.mp4',
+    videos: {
+      none: 'video/friendship-flip.mp4',
+      bumbly: 'video/friendship-flip-bumbly.mp4',
+      saints: 'video/friendship-flip-saints.mp4',
+      musicbox: 'video/friendship-flip-musicbox.mp4',
+      gentle: 'video/friendship-flip-gentle.mp4'
+    },
+    frontAlt: 'Friendship card front: Beau the beagle and Claude the cat sitting together on a dock beside a wooden boat at sunset. The words read, Some Friendships Just Geaux Together!',
+    insideLeftAlt: 'Inside of the Friendship card, left page: a small green frog sitting on a wooden dock post beside a purple iris and lily pads.',
+    insideRightAlt: 'Inside of the Friendship card, right page. The words read, Some friends are sweet. Some are sensible. And then there\u2019s us. Mais, I wouldn\u2019t have it any other way!',
+    backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
+    emailSubject: 'A Louisiana Bayou Krewe Friendship card for you'
+  },
   hanukkah: {
     id: 'hanukkah',
     name: 'Hanukkah',
