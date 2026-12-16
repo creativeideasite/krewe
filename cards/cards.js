@@ -36,6 +36,14 @@ const TUNES = {
     videoLabel: 'music box Happy Birthday',
     file: 'audio/musicbox.mp3',
     credit: null
+  },
+  gentle: {
+    id: 'gentle',
+    name: 'Gentle Music Box',
+    pickLabel: 'Gentle Music Box, soft and simple, nice for any card',
+    videoLabel: 'Gentle Music Box',
+    file: 'audio/gentle.mp3',
+    credit: null
   }
 };
 
@@ -56,7 +64,8 @@ const CARDS = {
       none: 'video/snappy-birthday-flip.mp4',
       bumbly: 'video/snappy-birthday-flip-bumbly.mp4',
       saints: 'video/snappy-birthday-flip-saints.mp4',
-      musicbox: 'video/snappy-birthday-flip-musicbox.mp4'
+      musicbox: 'video/snappy-birthday-flip-musicbox.mp4',
+      gentle: 'video/snappy-birthday-flip-gentle.mp4'
     },
     frontAlt: 'Birthday card front: Arceneaux the alligator and Boudreaux the crab on a dock at sunset with a birthday cake. The words read, Have a Snappy Birthday, Cher!',
     insideLeftAlt: 'Inside of the birthday card, left page: Arceneaux and Boudreaux with a slice of birthday cake.',
@@ -80,7 +89,8 @@ const CARDS = {
       none: 'video/bayou-little-christmas-flip.mp4',
       bumbly: 'video/bayou-little-christmas-flip-bumbly.mp4',
       saints: 'video/bayou-little-christmas-flip-saints.mp4',
-      musicbox: 'video/bayou-little-christmas-flip-musicbox.mp4'
+      musicbox: 'video/bayou-little-christmas-flip-musicbox.mp4',
+      gentle: 'video/bayou-little-christmas-flip-gentle.mp4'
     },
     frontAlt: 'Christmas card front: Pierre the pelican in a Santa hat, wrapped in Christmas lights, and Toulouse the turtle beside a pile of wrapped presents on a dock at sunset. The words read, Have Yourself a Bayou Little Christmas.',
     insideLeftAlt: 'Inside of the Christmas card, left page: Pierre and Toulouse wrapped in Christmas lights.',
@@ -104,7 +114,8 @@ const CARDS = {
       none: 'video/kwanzaa-flip.mp4',
       bumbly: 'video/kwanzaa-flip-bumbly.mp4',
       saints: 'video/kwanzaa-flip-saints.mp4',
-      musicbox: 'video/kwanzaa-flip-musicbox.mp4'
+      musicbox: 'video/kwanzaa-flip-musicbox.mp4',
+      gentle: 'video/kwanzaa-flip-gentle.mp4'
     },
     frontAlt: 'Kwanzaa card front: Camille the crawfish, Nanette the nutria, and Toulouse the turtle gathered around a wooden kinara on a woven mat. Three red candles sit to the left of a black candle and three green candles to the right, and only the black center candle burns. The words read, Happy Kwanzaa.',
     insideLeftAlt: 'Inside of the Kwanzaa card, left page: a woven basket of fruit resting on a woven mat.',
@@ -128,7 +139,8 @@ const CARDS = {
       none: 'video/new-years-eve-flip.mp4',
       bumbly: 'video/new-years-eve-flip-bumbly.mp4',
       saints: 'video/new-years-eve-flip-saints.mp4',
-      musicbox: 'video/new-years-eve-flip-musicbox.mp4'
+      musicbox: 'video/new-years-eve-flip-musicbox.mp4',
+      gentle: 'video/new-years-eve-flip-gentle.mp4'
     },
     frontAlt: 'New Year\u2019s Eve card front: Beau the beagle and Claude the cat sit together on a dock watching gold and coral fireworks reflected on a Louisiana bayou. The words read, Happy New Year!',
     insideLeftAlt: 'Inside of the New Year\u2019s Eve card, left page: fireworks over the bayou, reflected in the water.',
