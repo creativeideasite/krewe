@@ -87,6 +87,54 @@ const CARDS = {
     insideRightAlt: 'Inside of the Christmas card, right page. The words read, Joyeux Noël, cher! May your gumbo be hot and your gifts overflow, and may your dear relatives know when to go!',
     backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
     emailSubject: 'A Louisiana Bayou Krewe Christmas card for you'
+  },
+  kwanzaa: {
+    id: 'kwanzaa',
+    name: 'Kwanzaa',
+    viewPage: 'view-kwanzaa.html',
+    occasion: 'Kwanzaa',
+    blurb: 'Camille, Nanette, and Toulouse gathered around the kinara\u2019s glow.',
+    front: 'img/kwanzaa-front.jpg',
+    frontPlain: 'img/kwanzaa-front-plain.jpg',
+    insideLeft: 'img/kwanzaa-inside-left.jpg',
+    insideRight: 'img/kwanzaa-inside-right.jpg',
+    back: 'img/kwanzaa-back.jpg',
+    video: 'video/kwanzaa-flip.mp4',
+    videos: {
+      none: 'video/kwanzaa-flip.mp4',
+      bumbly: 'video/kwanzaa-flip-bumbly.mp4',
+      saints: 'video/kwanzaa-flip-saints.mp4',
+      musicbox: 'video/kwanzaa-flip-musicbox.mp4'
+    },
+    frontAlt: 'Kwanzaa card front: Camille the crawfish, Nanette the nutria, and Toulouse the turtle gathered around a wooden kinara on a woven mat. Three red candles sit to the left of a black candle and three green candles to the right, and only the black center candle burns. The words read, Happy Kwanzaa.',
+    insideLeftAlt: 'Inside of the Kwanzaa card, left page: a woven basket of fruit resting on a woven mat.',
+    insideRightAlt: 'Inside of the Kwanzaa card, right page. The words read, Wishing you a joyful Kwanzaa and meaningful moments with the people you love. May the spirit of unity carry into the year ahead.',
+    backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
+    emailSubject: 'A Louisiana Bayou Krewe Kwanzaa card for you'
+  },
+  newyears: {
+    id: 'newyears',
+    name: 'New Year\u2019s Eve',
+    viewPage: 'view-newyears.html',
+    occasion: 'New Year\u2019s Eve',
+    blurb: 'Beau and Claude, fireworks over the bayou, and a brand new year.',
+    front: 'img/newyears-front.jpg',
+    frontPlain: 'img/newyears-front-plain.jpg',
+    insideLeft: 'img/newyears-inside-left.jpg',
+    insideRight: 'img/newyears-inside-right.jpg',
+    back: 'img/newyears-back.jpg',
+    video: 'video/new-years-eve-flip.mp4',
+    videos: {
+      none: 'video/new-years-eve-flip.mp4',
+      bumbly: 'video/new-years-eve-flip-bumbly.mp4',
+      saints: 'video/new-years-eve-flip-saints.mp4',
+      musicbox: 'video/new-years-eve-flip-musicbox.mp4'
+    },
+    frontAlt: 'New Year\u2019s Eve card front: Beau the beagle and Claude the cat sit together on a dock watching gold and coral fireworks reflected on a Louisiana bayou. The words read, Happy New Year!',
+    insideLeftAlt: 'Inside of the New Year\u2019s Eve card, left page: fireworks over the bayou, reflected in the water.',
+    insideRightAlt: 'Inside of the New Year\u2019s Eve card, right page. The words read, Here\u2019s to dear friends, great gumbo, and passing a good time all year long!',
+    backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
+    emailSubject: 'A Louisiana Bayou Krewe New Year\u2019s card for you'
   }
 };
 
