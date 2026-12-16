@@ -185,12 +185,16 @@
   // ---- Occasion drop-down, built from the catalog ----
   var occasions = [];
   Object.values(CARDS).forEach(function (card) {
-    if (card.occasion && occasions.indexOf(card.occasion) === -1) occasions.push(card.occasion);
+    var occs = Array.isArray(card.occasion) ? card.occasion : [card.occasion];
+    occs.forEach(function (occ) {
+      if (occ && occasions.indexOf(occ) === -1) occasions.push(occ);
+    });
   });
   var activeTab = 'All';
   function applyTab() {
     Object.values(CARDS).forEach(function (card) {
-      var show = activeTab === 'All' || card.occasion === activeTab;
+      var occs = Array.isArray(card.occasion) ? card.occasion : [card.occasion];
+      var show = activeTab === 'All' || occs.indexOf(activeTab) !== -1;
       pickBtns[card.id].style.display = show ? '' : 'none';
     });
   }
