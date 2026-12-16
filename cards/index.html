@@ -130,11 +130,8 @@
     <p>Some folks are shy about opening links, and that is just fine. This little video flips through the whole card, front, inside, and back, and it can ride along in any text or email as a plain attachment.</p>
     <video id="flipvideo" controls playsinline preload="metadata"
       style="width:100%; max-width:420px; display:block; margin:14px auto; border-radius:16px; box-shadow:0 6px 22px rgba(60,40,10,.3);"></video>
-    <div class="sharegrid">
+    <div class="sharegrid" style="grid-template-columns:1fr;">
       <button type="button" class="sharebtn" id="dl-video">Share the video</button>
-      <button type="button" class="sharebtn" id="dl-front">Share the front picture</button>
-      <button type="button" class="sharebtn" id="dl-inside-left">Share the inside left page</button>
-      <button type="button" class="sharebtn" id="dl-inside-right">Share the inside right page</button>
     </div>
     <p style="text-align:center; margin-bottom:2px;">Tap share, then pick Messages or Mail, and it rides along as the attachment. Your own words go in the message with it.</p>
     <p class="videocredit" id="videocredit"></p>
@@ -331,13 +328,10 @@
     } else {
       vc.style.display = 'none';
     }
-    shareUrls.front = card.front;
-    shareUrls.insideLeft = card.insideLeft;
-    shareUrls.insideRight = card.insideRight;
   }
   updateVideoSection();
 
-  // ---- Share the video and pictures as files, so the sender can pick
+  // ---- Share the video as a file, so the sender can pick
   // Messages or Mail (or Save Video) right from the share sheet. On a
   // browser that cannot share files, fall back to a plain download. ----
   var shareBusy = false;
@@ -373,9 +367,6 @@
     });
   }
   document.getElementById('dl-video').addEventListener('click', function () { shareFile(shareUrls.video, 'video/mp4'); });
-  document.getElementById('dl-front').addEventListener('click', function () { shareFile(shareUrls.front, 'image/jpeg'); });
-  document.getElementById('dl-inside-left').addEventListener('click', function () { shareFile(shareUrls.insideLeft, 'image/jpeg'); });
-  document.getElementById('dl-inside-right').addEventListener('click', function () { shareFile(shareUrls.insideRight, 'image/jpeg'); });
 
   function build() {
     var card = CARDS[selected];
