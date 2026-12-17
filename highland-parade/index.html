@@ -12,7 +12,7 @@
 
 <script>
 (function(){
-  var STAMP = '20261217T114414Z';
+  var STAMP = '20261217T115939Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -606,7 +606,7 @@
 </div>
 
 
-<script src="pages-1.js?v=2"></script>
+<script src="pages-1.js?v=1"></script>
 <script>
 var GIFS = window.GIFS || {};
 var GIF_STILLS = window.GIF_STILLS || {};
@@ -947,6 +947,7 @@ function stopNarration(){
   clearHi(); updateReadBtns();
 }
 function readAloud(){
+  unlockSquawk();
   readingMode = true;
   squawkFired = false;
   var src = AUDIO[PAGES[idx].book];
@@ -1341,6 +1342,40 @@ function playSiren(){
    sounds it on arrival (squawkArrivalCheck, from render). */
 squawkEl.addEventListener('ended', function(){ squawkPlaying = false; musicRamp(); });
 squawkEl.addEventListener('error', function(){ squawkPlaying = false; musicRamp(); });
+/* work-batch202: the iPhone unlock. iOS Safari refuses to
+   play a sound element that has never been played inside a
+   tap; the narration is safe (her tap on Start or the speaker
+   starts it), but the squawk's timed path fires from the
+   highlight timer, long after any tap, so on her phone the
+   play() was silently refused - the sound was in the book,
+   the trigger fired, and nothing was heard (Robin's report,
+   2026-12-17: pages 25 and 30 in the reader's count, Read to
+   Me on, music off). The fix wakes the squawk element inside
+   the same tap that starts the reading: play it once at zero
+   volume and pause it straight away, which is silent, and
+   iOS then lets the timed squawk sound when its moment
+   comes. Retried on later taps if a play is ever refused. */
+var squawkUnlocked = false;
+function unlockSquawk(){
+  if (squawkUnlocked || !SQUAWK_SRC) return;
+  try {
+    if (squawkEl.src !== SQUAWK_SRC) squawkEl.src = SQUAWK_SRC;
+    squawkEl.volume = 0;
+    var pr = squawkEl.play();
+    if (pr && pr.then){
+      pr.then(function(){
+        try { squawkEl.pause(); squawkEl.currentTime = 0; } catch (e) {}
+        squawkEl.volume = 1;
+        squawkUnlocked = true;
+      });
+      if (pr.catch) pr.catch(function(){ try { squawkEl.volume = 1; } catch (e) {} });
+    } else {
+      try { squawkEl.pause(); } catch (e) {}
+      squawkEl.volume = 1;
+      squawkUnlocked = true;
+    }
+  } catch (e) { try { squawkEl.volume = 1; } catch (e2) {} }
+}
 function playSquawk(){
   if (!SQUAWK_SRC) return;
   try {
@@ -2882,7 +2917,7 @@ render();
 </script>
 <script>
 (function(){
-  var files = ["anim.js?v=1", "anim2.js?v=1", "pages-2.js?v=1", "pages-3.js?v=1", "pages-4.js?v=3", "pages-5.js?v=4", "pages-6.js?v=2", "pages-7.js?v=5", "pages-8.js?v=3", "pages-9.js?v=1", "pages-10.js?v=4", "pages-11.js?v=1", "pages-12.js?v=3", "pages-13.js?v=2", "audio-1.js?v=3", "audio-2.js?v=4", "gifs.js?v=1", "gifs2.js?v=1", "gifs3.js?v=1", "gifs4.js?v=1", "gifs5.js?v=1", "gifs6.js?v=1", "gifs7.js?v=1", "gifs8.js?v=1", "gifs9.js?v=1", "gifs10.js?v=1", "gifs11.js?v=1", "dedanim.js?v=1", "dedanim2.js?v=1", "stills.js?v=1", "music.js?v=1"];
+  var files = ["anim.js?v=1", "anim2.js?v=1", "pages-2.js?v=1", "pages-3.js?v=1", "pages-4.js?v=1", "pages-5.js?v=1", "pages-6.js?v=1", "pages-7.js?v=1", "pages-8.js?v=1", "pages-9.js?v=1", "pages-10.js?v=1", "pages-11.js?v=1", "pages-12.js?v=1", "pages-13.js?v=1", "audio-1.js?v=1", "audio-2.js?v=1", "gifs.js?v=1", "gifs2.js?v=1", "gifs3.js?v=1", "gifs4.js?v=1", "gifs5.js?v=1", "gifs6.js?v=1", "gifs7.js?v=1", "gifs8.js?v=1", "gifs9.js?v=1", "gifs10.js?v=1", "gifs11.js?v=1", "dedanim.js?v=1", "dedanim2.js?v=1", "stills.js?v=1", "music.js?v=1"];
   var animmap = [[0, "TITLEGIF"], [39, "TITLEGIF"], [30, "DEDGIF"]];
   var i = 0;
   function done(){
