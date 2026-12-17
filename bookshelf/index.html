@@ -54,8 +54,8 @@
     transform: rotate(-45deg);
     background: #D9A62E; color: #28203C;
     font-weight: 700; font-size: 0.82rem; letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 6px 60px;
+    text-transform: uppercase; white-space: nowrap;
+    padding: 6px 46px;
     box-shadow: 0 2px 5px rgba(40, 32, 60, 0.25);
     z-index: 2;
   }
@@ -81,6 +81,9 @@
   .btn-pre { background: #FFFFFF; color: #8A6D00; border: 2px solid #C99700; padding: 9px 18px; }
   .btn-pre:hover { background: #FBF3D9; }
   .btn-soon { background: #EFE9D8; color: #7A7194; cursor: default; }
+  @media (max-width: 560px) {
+    .ribbon { font-size: 0.72rem; letter-spacing: 0.07em; padding: 5px 34px; bottom: 24px; right: -42px; }
+  }
   .coming {
     margin-top: 14px; padding: 11px 0 2px;
     color: #7A7194; font-size: 0.98rem; font-style: italic;
