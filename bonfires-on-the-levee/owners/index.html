@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For printed book owners - A Bayou Krewe Christmas</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#38205E">
+<style>
+  :root{ --cream:#FFF7E0; --paper:#FFFDF6; --gold:#C89E54; --ink:#33261F; --brown:#4A3205; --line:#EFE3C2; }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--cream); color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif; line-height:1.55;}
+  .wrap{max-width:640px; margin:0 auto; padding:28px 18px 48px;}
+  .card{background:var(--paper); border:2px solid var(--line); border-radius:22px;
+    padding:26px 22px; margin:22px 0; box-shadow:0 8px 28px rgba(60,40,10,.14); text-align:center;}
+  h1{color:var(--brown); font-size:1.7rem; margin:.1em 0 .3em; line-height:1.25;}
+  .question{border:2px solid var(--line); border-radius:16px; background:var(--cream);
+    padding:14px 18px; margin:18px auto; max-width:460px;}
+  .question p{margin:.2em 0;}
+  .question .q{font-size:1.15rem; font-weight:700; color:var(--brown);}
+  label{display:block; text-align:left; font-weight:700; margin:14px auto 5px; max-width:420px; color:var(--brown);}
+  input{width:100%; max-width:420px; box-sizing:border-box; font-size:1.15rem; padding:12px;
+    border:2px solid var(--gold); border-radius:12px; background:#fff; color:var(--ink); min-height:48px;
+    font-family:Georgia,'Times New Roman',serif;}
+  input:focus{outline:3px solid #E9BC69; outline-offset:1px;}
+  .openbtn{display:inline-block; background:var(--gold); color:#fff; text-decoration:none;
+    font-size:1.15rem; font-weight:700; padding:14px 32px; border-radius:999px; margin:10px 6px 4px;
+    box-shadow:0 5px 16px rgba(60,40,10,.3); font-family:Arial,Helvetica,sans-serif; border:none; cursor:pointer;}
+  #codeBox{display:none; border:2px dashed var(--gold); border-radius:16px; background:var(--cream);
+    padding:18px 10px; margin:18px auto; max-width:420px;}
+  #codeText{font-family:'Courier New',monospace; font-size:2rem; font-weight:700; letter-spacing:.12em; color:var(--brown); margin:0;}
+  #msg{font-weight:600; min-height:1.5em;}
+  #msg.err{color:#A63E36;}
+  .getback{border:2px solid var(--line); border-radius:16px; background:var(--cream);
+    padding:14px 18px; margin:18px auto; max-width:460px; text-align:left;}
+  .getback h2{color:var(--brown); font-size:1.12rem; margin:.1em 0 .35em; text-align:center;}
+  .getback p{margin:.3em 0;}
+  .small{font-size:.93rem;}
+  a{color:#1A5FB4;}
+  footer{text-align:center; font-size:.92rem; color:var(--brown); margin-top:24px;}
+  footer a{color:#1A5FB4;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <h1>You bought the printed book. The read-along is yours too.</h1>
+    <p>Thank you for bringing <strong>A Bayou Krewe Christmas</strong> home.
+       Your printed book comes with the digital read-along, the one that reads the
+       story aloud, plays the music, and hides surprises behind gold doubloons.
+       Answer one question from your book and this page will give you your own
+       personal code.</p>
+
+    <div class="question">
+      <p class="small" style="margin:0;">One small favor first, so the codes stay with book owners:</p>
+      <p class="q">What is Arceneaux&rsquo;s cousin&rsquo;s name?</p>
+      <p class="small">Hint: Arceneaux spots him, and he winks, on page 26 of your printed book.</p>
+    </div>
+
+    <form id="claimForm" novalidate>
+      <label for="answer">Your answer</label>
+      <input id="answer" type="text" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" placeholder="Type his name">
+      <br>
+      <button class="openbtn" id="claimBtn" type="submit">Get my code</button>
+    </form>
+    <p id="msg" role="status"></p>
+
+    <div id="codeBox">
+      <p class="small" style="margin:0 0 6px;">Your personal code for <strong>A Bayou Krewe Christmas</strong>:</p>
+      <p id="codeText"></p>
+      <p class="small">Write it down or take a screenshot and keep it safe. It opens the book on up to 5 of your devices. When the book asks, type the code and the name you want on the bookplate inside the front cover.</p>
+      <p style="margin:6px 0 0;"><a class="openbtn" href="../">Open my book</a></p>
+    </div>
+
+    <div class="getback">
+      <h2>How to get back to your book</h2>
+      <p><strong>First, add the book to your Home Screen:</strong> open the book, tap the <strong>Share</strong> button, the square with the arrow pointing up, then <strong>Add to Home Screen</strong>. On Android, tap the &#8942; menu, then <strong>Add to Home screen</strong>.</p>
+      <p>Then open the book from its <strong>gold coin</strong> icon and type your code there. On any device where you have already typed your code, the book opens straight into the story, with no code needed again.</p>
+      <p>If you ever delete and re-add the icon, the book will ask for your code once more, and the same code still works. And if you come back to this page on the same phone or tablet and answer the question again, it will show you this same code.</p>
+    </div>
+
+    <p class="small">One small favor: please keep your code just for your own household. It is a thank-you for buying the printed book.</p>
+    <p class="small">Stuck, or lost your code? Email
+      <a href="mailto:info@creativeideasite.com">info@creativeideasite.com</a>
+      and Robin will help.</p>
+  </section>
+
+  <footer>
+    <p>Book and platform created by Social_Robin at <a href="https://creativeideasite.com" target="_blank" rel="noopener">Creative Idea Site</a>, a woman-created, independent studio.</p>
+  </footer>
+</div>
+
+<script>
+/* Owners page for the printed book (built 2026-12-12, staged, not yet
+   live: it deploys together with Book Two's selling build). The owner
+   answers the question from the printed book; the answer travels to
+   the code system (Supabase RPC lbk_claim_print_code, publishable
+   key, the same public key Book One's book carries), which checks it
+   on the server and, if it is right, mints this owner's personal
+   'print' code or hands back the code this device already claimed.
+   The expected answer is NOT in this page. After the code appears,
+   the owner opens the book (../) and types it at the book's own
+   gate, where the name for the bookplate is asked, exactly like
+   a buyer's code. The device id uses Book Two's own key (lbk2...),
+   so the two books never share a claim. */
+(function(){
+  var SB_URL = 'https://uqhblstwtbthrgkksrpc.supabase.co';
+  var SB_KEY = 'sb_publishable_e332ztzflDHIEGDs4_2lOQ_pwRHb28B';
+  var BOOK = 'bonfires-on-the-levee';
+  var DEVICE_KEY = 'lbk2DeviceIdV1';
+  var ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+
+  var form = document.getElementById('claimForm');
+  var input = document.getElementById('answer');
+  var btn = document.getElementById('claimBtn');
+  var msg = document.getElementById('msg');
+  var codeBox = document.getElementById('codeBox');
+  var codeText = document.getElementById('codeText');
+
+  function lsGet(k){ try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v){ try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function deviceId(){
+    var d = lsGet(DEVICE_KEY);
+    if (!d){
+      d = '';
+      for (var i = 0; i < 20; i++) d += ALPHABET.charAt(Math.floor(Math.random() * ALPHABET.length));
+      lsSet(DEVICE_KEY, d);
+    }
+    return d;
+  }
+  function say(text, isErr){
+    msg.textContent = text;
+    msg.className = isErr ? 'err' : '';
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var answer = input.value.replace(/^\s+|\s+$/g, '');
+    if (!answer){ say('Type your answer first, then tap Get my code.', true); input.focus(); return; }
+    btn.disabled = true;
+    say('Checking your answer\u2026', false);
+    var done = false;
+    var timer = null, ctl = null;
+    if (window.AbortController){
+      ctl = new AbortController();
+      timer = setTimeout(function(){ try { ctl.abort(); } catch (e) {} }, 15000);
+    }
+    function fail(text){
+      if (done) return; done = true;
+      if (timer) clearTimeout(timer);
+      btn.disabled = false;
+      say(text, true);
+    }
+    fetch(SB_URL + '/rest/v1/rpc/lbk_claim_print_code', {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ p_book: BOOK, p_answer: answer, p_device_id: deviceId() }),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(r){
+      return r.json().then(function(j){ return { status: r.status, body: j || {} }; });
+    }).then(function(res){
+      if (timer) clearTimeout(timer);
+      var j = res.body;
+      if (res.status === 200 && j.ok && j.code){
+        done = true;
+        btn.disabled = false;
+        say('That is right. Here is your code, it is yours for good:', false);
+        codeText.textContent = j.code;
+        codeBox.style.display = 'block';
+      } else if (j.error === 'wrong_answer'){
+        fail('That is not quite it. Have another look at page 26 of your printed book and try again.');
+      } else if (j.error === 'too_many_tries'){
+        fail('That was a lot of tries in a row, so the code box is resting for a few minutes. Take a little break and come back.');
+      } else {
+        fail('The code box is not ready yet. If it keeps saying this, email info@creativeideasite.com and Robin will send your code herself.');
+      }
+    }).catch(function(){
+      fail('We could not reach the code box just now. Check your connection, then try again.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
