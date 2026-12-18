@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you! - A Bayou Krewe Christmas: Bonfires on the Levee</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#38205E">
+<style>
+  :root{ --cream:#FFF7E0; --paper:#FFFDF6; --gold:#C89E54; --ink:#33261F; --brown:#4A3205; --line:#EFE3C2; }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--cream); color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif; line-height:1.55;}
+  .wrap{max-width:640px; margin:0 auto; padding:28px 18px 48px;}
+  .card{background:var(--paper); border:2px solid var(--line); border-radius:22px;
+    padding:26px 22px; margin:22px 0; box-shadow:0 8px 28px rgba(60,40,10,.14); text-align:center;}
+  h1{color:var(--brown); font-size:1.7rem; margin:.1em 0 .3em; line-height:1.25;}
+  #codeBox{display:none; border:2px dashed var(--gold); border-radius:16px; background:var(--cream);
+    padding:18px 10px; margin:18px auto; max-width:420px;}
+  #codeText{font-family:'Courier New',monospace; font-size:2rem; font-weight:700; letter-spacing:.12em; color:var(--brown); margin:0;}
+  .openbtn{display:inline-block; background:var(--gold); color:#fff; text-decoration:none;
+    font-size:1.15rem; font-weight:700; padding:14px 32px; border-radius:999px; margin:10px 6px 4px;
+    box-shadow:0 5px 16px rgba(60,40,10,.3); font-family:Arial,Helvetica,sans-serif;}
+  .retrybtn{display:inline-block; background:#fff; color:var(--brown); border:2px solid var(--gold);
+    font-weight:700; padding:11px 24px; border-radius:999px; margin:10px 6px 4px; cursor:pointer;
+    font-family:Arial,Helvetica,sans-serif; font-size:1rem;}
+  #msg{font-weight:600; min-height:1.5em;}
+  .getback{border:2px solid var(--line); border-radius:16px; background:var(--cream);
+    padding:14px 18px; margin:18px auto; max-width:460px; text-align:left;}
+  .getback h2{color:var(--brown); font-size:1.12rem; margin:.1em 0 .35em; text-align:center;}
+  .getback p{margin:.3em 0;}
+  .small{font-size:.93rem;}
+  a{color:#1A5FB4;}
+  footer{text-align:center; font-size:.92rem; color:var(--brown); margin-top:24px;}
+  footer a{color:#1A5FB4;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <h1>Thank you, the bonfires are lit!</h1>
+    <p>The Louisiana Bayou Krewe is getting ready for Papa Noel, and now you are part of it.</p>
+    <p id="msg" role="status">Getting your personal code&hellip;</p>
+
+    <div id="codeBox">
+      <p class="small" style="margin:0 0 6px;">Your personal code for <strong>A Bayou Krewe Christmas: Bonfires on the Levee</strong>:</p>
+      <p id="codeText"></p>
+      <p class="small">Write it down or take a screenshot and keep it safe. It opens the book on up to 5 of your devices. When the book asks, type the code and the name you want on the bookplate inside the front cover.</p>
+    </div>
+
+    <p id="openWrap" style="display:none;"><a class="openbtn" href="../">Open my book</a></p>
+    <p id="retryWrap" style="display:none;"><button class="retrybtn" id="retryBtn" type="button">Try again</button></p>
+
+    <div class="getback">
+      <h2>How to get back to your book</h2>
+      <p><strong>First, add the book to your Home Screen:</strong> open the book, tap the <strong>Share</strong> button, the square with the arrow pointing up, then <strong>Add to Home Screen</strong>. On Android, tap the &#8942; menu, then <strong>Add to Home screen</strong>.</p>
+      <p>Then open the book from its <strong>gold coin</strong> icon and type your code there. On any device where you have already typed your code, the book opens straight into the story, no code needed again.</p>
+      <p>If you ever delete and re-add the icon, the book will ask for your code once more, and the same code still works.</p>
+    </div>
+
+    <p class="small">Lost this page or your code later? Email
+      <a href="mailto:info@creativeideasite.com">info@creativeideasite.com</a>
+      and Robin will resend your code.</p>
+  </section>
+
+  <footer>
+    <p>Book and platform created by Social_Robin at <a href="https://creativeideasite.com" target="_blank" rel="noopener">Creative Idea Site</a>, a woman-created, independent studio.</p>
+  </footer>
+</div>
+
+<script>
+/* Book Two selling build (2026-12-17), mirrored from the Book One
+   thank-you page: the code-display page Stripe sends buyers to after
+   payment. It hands the checkout session id to the claim-code
+   function, which checks with Stripe that the session was really
+   paid before minting (or re-showing) the buyer's code. Reloading
+   this page is safe: the same session always returns the same code. */
+(function(){
+  var FN_URL = 'https://uqhblstwtbthrgkksrpc.supabase.co/functions/v1/claim-code';
+  var SB_KEY = 'sb_publishable_e332ztzflDHIEGDs4_2lOQ_pwRHb28B';
+  var msg = document.getElementById('msg');
+  var codeBox = document.getElementById('codeBox');
+  var codeText = document.getElementById('codeText');
+  var openWrap = document.getElementById('openWrap');
+  var retryWrap = document.getElementById('retryWrap');
+  var sid = null;
+  try { sid = new URLSearchParams(window.location.search).get('session_id'); } catch (e) {}
+
+  function showRetry(text){
+    msg.textContent = text;
+    retryWrap.style.display = 'block';
+  }
+  function claim(){
+    retryWrap.style.display = 'none';
+    msg.textContent = 'Getting your personal code\u2026';
+    fetch(FN_URL, {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ session_id: sid })
+    }).then(function(r){
+      return r.json().then(function(j){ return { status: r.status, body: j || {} }; });
+    }).then(function(res){
+      var j = res.body;
+      if (res.status === 200 && j.ok && j.code){
+        msg.textContent = 'Here is your code, it is yours for good:';
+        codeText.textContent = j.code;
+        codeBox.style.display = 'block';
+        openWrap.style.display = 'block';
+      } else if (j.error === 'not_paid'){
+        showRetry('Stripe doesn\u2019t show your payment as finished just yet. Give it a minute, then tap Try again.');
+      } else {
+        showRetry('Your code isn\u2019t ready yet. Tap Try again in a moment, and if it still doesn\u2019t appear, email info@creativeideasite.com and Robin will send it to you herself.');
+      }
+    }).catch(function(){
+      showRetry('We couldn\u2019t reach the code box just now. Check your connection, then tap Try again.');
+    });
+  }
+
+  if (!sid){
+    msg.textContent = 'This is the page where your personal code appears, right after you buy the book. If you bought the book and landed here without a code, email info@creativeideasite.com and Robin will send it to you.';
+    return;
+  }
+  document.getElementById('retryBtn').addEventListener('click', claim);
+  claim();
+})();
+</script>
+</body>
+</html>
