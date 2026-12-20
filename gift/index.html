@@ -97,7 +97,7 @@
     }
   };
   var CREAM='#FBF6E9', INK='#28203C', GOLD='#B0842A', WHITE='#FFFFFF';
-  var book=null, code=null, sid=null;
+  var book=null, code=null, sid=null, pairCodes=null;
   try { sid = new URLSearchParams(window.location.search).get('session_id'); } catch(e){}
 
   var el = function(id){ return document.getElementById(id); };
@@ -118,7 +118,15 @@
       return r.json().then(function(j){ return { status:r.status, body:j||{} }; });
     }).then(function(res){
       var j = res.body;
-      if (res.status===200 && j.ok && j.code && BOOKS[j.book]){
+      if (res.status===200 && j.ok && j.bundle && j.codes && j.codes['highland-parade'] && j.codes['bonfires-on-the-levee']){
+        pairCodes = j.codes;
+        el('giftBookLine').textContent = 'Your gift: both books, on one certificate';
+        var bl = el('bookLink');
+        bl.href = 'https://krewe.creativeideasite.com/bookshelf';
+        bl.textContent = 'the bookshelf, with both books';
+        bl.parentNode.childNodes[0].textContent = 'Send the picture or the PDF to your gift person. Each code on the certificate opens its own book. Both books are here: ';
+        show('stateAsk');
+      } else if (res.status===200 && j.ok && j.code && BOOKS[j.book]){
         book = BOOKS[j.book]; code = j.code;
         el('giftBookLine').textContent = 'Your gift: ' + book.title;
         el('bookLink').href = book.url;
@@ -241,12 +249,107 @@
     img.src = book.cover;
   }
 
+  function drawQR(ctx, url, qx, qy, qsize){
+    var qr = qrcode(0,'M'); qr.addData(url); qr.make();
+    var n = qr.getModuleCount(), cell = qsize/n;
+    ctx.fillStyle=WHITE; ctx.fillRect(qx-18, qy-18, qsize+36, qsize+36);
+    ctx.fillStyle='#000000';
+    for (var r=0;r<n;r++) for (var c=0;c<n;c++)
+      if (qr.isDark(r,c)) ctx.fillRect(qx+c*cell, qy+r*cell, Math.ceil(cell), Math.ceil(cell));
+  }
+
+  function drawPair(names){
+    var cv = el('cert'), ctx = cv.getContext('2d');
+    var W=3300, H=2550, CX=1650;
+    ctx.fillStyle=CREAM; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle=GOLD; ctx.lineWidth=8; ctx.strokeRect(36,36,W-72,H-72);
+    ctx.lineWidth=3; ctx.strokeRect(64,64,W-128,H-128);
+    var y=150;
+    y = centered(ctx, CX, y, 'T H E   L O U I S I A N A   B A Y O U   K R E W E', '600 62px Poppins, sans-serif', GOLD, 78);
+    y += 6;
+    y = centered(ctx, CX, y, 'Gift Certificate', '700 176px Poppins, sans-serif', INK, 220);
+    y = centered(ctx, CX, y, 'This certificate brings you two digital read-along books', '400 74px Poppins, sans-serif', INK, 93);
+    y += 30;
+    var coverTop = y;
+    var order = ['highland-parade','bonfires-on-the-levee'];
+    var cols = [900, 2400];
+    var loaded = 0, imgs = {};
+    function maybeDraw(){
+      loaded++;
+      if (loaded < 2) return;
+      var bottom = 0;
+      order.forEach(function(key, i){
+        var b = BOOKS[key], img = imgs[key], ccx = cols[i];
+        var cw=620, ch=Math.round(cw*img.height/img.width);
+        var unitW = cw+70+300, ux = ccx-unitW/2;
+        ctx.drawImage(img, ux, coverTop, cw, ch);
+        var qx = ux+cw+70, qy = coverTop + Math.round((ch-300)/2) - 40;
+        drawQR(ctx, b.url, qx, qy, 300);
+        var capY = qy+312;
+        capY = centered(ctx, qx+150, capY, 'Scan to open', '600 46px Poppins, sans-serif', GOLD, 58);
+        centered(ctx, qx+150, capY, 'the book', '600 46px Poppins, sans-serif', GOLD, 58);
+        var ty = coverTop + ch + 34;
+        ctx.font='600 66px Poppins, sans-serif';
+        wrapLines(ctx, b.title, 1420).forEach(function(ln){
+          ty = centered(ctx, ccx, ty, ln, '600 66px Poppins, sans-serif', INK, 83);
+        });
+        var lf = fitFont(ctx, b.linkText, '400', 58, 1450);
+        ty = centered(ctx, ccx, ty+4, b.linkText, lf, GOLD, 72);
+        var bw=940, bh=180, bx=ccx-bw/2, by=ty+26;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx,by,bw,bh,28); else ctx.rect(bx,by,bw,bh);
+        ctx.fillStyle=WHITE; ctx.fill(); ctx.strokeStyle=GOLD; ctx.lineWidth=4; ctx.stroke();
+        ctx.font='700 104px Poppins, sans-serif'; ctx.fillStyle=INK;
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText(pairCodes[key], ccx, by+bh/2+6);
+        ctx.textBaseline='top';
+        var iy = by+bh+30;
+        ctx.font='400 52px Poppins, sans-serif';
+        wrapLines(ctx, b.how, 1380).forEach(function(ln){
+          iy = centered(ctx, ccx, iy, ln, '400 52px Poppins, sans-serif', INK, 65);
+        });
+        if (iy > bottom) bottom = iy;
+      });
+      var fy = bottom + 56;
+      if (names && (names.forName || names.fromName)){
+        ctx.font='600 66px Poppins, sans-serif'; ctx.fillStyle=INK; ctx.textAlign='left';
+        if (names.forName){
+          ctx.fillText('For:', 300, fy);
+          ctx.beginPath(); ctx.moveTo(430, fy+78); ctx.lineTo(1450, fy+78);
+          ctx.strokeStyle=INK; ctx.lineWidth=3; ctx.stroke();
+          ctx.font='128px "Great Vibes", cursive';
+          ctx.fillText(names.forName, 470, fy-34);
+        }
+        if (names.fromName){
+          ctx.font='600 66px Poppins, sans-serif';
+          ctx.fillText('From:', 1850, fy);
+          ctx.beginPath(); ctx.moveTo(2030, fy+78); ctx.lineTo(3010, fy+78);
+          ctx.strokeStyle=INK; ctx.lineWidth=3; ctx.stroke();
+          ctx.font='128px "Great Vibes", cursive';
+          ctx.fillText(names.fromName, 2070, fy-34);
+        }
+        fy += 170;
+      }
+      fy = centered(ctx, CX, fy, 'Each code opens its book on up to five devices in your household.', '400 54px Poppins, sans-serif', INK, 68);
+      centered(ctx, CX, fy+8, 'Louisiana Bayou Krewe, from Creative Idea Site', '400 48px Poppins, sans-serif', GOLD, 60);
+      show('stateDone');
+      el('stateDone').scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+    order.forEach(function(key){
+      var im = new Image();
+      im.onload = function(){ imgs[key]=im; maybeDraw(); };
+      im.onerror = function(){ imgs[key]=im; maybeDraw(); };
+      im.src = BOOKS[key].cover;
+    });
+  }
+
   function finish(names){
     var ready = [
       document.fonts.load('700 176px Poppins'), document.fonts.load('600 72px Poppins'),
       document.fonts.load('400 54px Poppins'), document.fonts.load('128px "Great Vibes"')
     ];
-    Promise.all(ready).then(function(){ drawCert(names); }, function(){ drawCert(names); });
+    var draw = pairCodes ? drawPair : drawCert;
+    Promise.all(ready).then(function(){ draw(names); }, function(){ draw(names); });
   }
 
   el('addNamesBtn').addEventListener('click', function(){
