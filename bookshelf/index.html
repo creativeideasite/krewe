@@ -25,6 +25,7 @@
   }
   header.site p.tag { font-size: 0.95rem; color: #5A5170; }
   .shelf {
+    grid-auto-flow: dense;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
@@ -82,7 +83,7 @@
   .btn-pre:hover { background: #FBF3D9; }
   .btn-gift { background: #FFFFFF; color: #28203C; border: 2px solid #28203C; padding: 9px 18px; }
   .btn-gift:hover { background: #F1EAD6; }
-  .giftpair { text-align: center; margin: 26px auto 4px; max-width: 720px; }
+  .giftpair { text-align: center; margin: 4px auto; max-width: 720px; width: 100%; grid-column: 1 / -1; }
   .giftpair p { margin: 0 0 10px; font-size: 1.05rem; }
   .btn-soon { background: #EFE9D8; color: #7A7194; cursor: default; }
   @media (max-width: 560px) {
@@ -177,6 +178,11 @@
       <a class="btn btn-gift" href="https://buy.stripe.com/bJefZi98I7e53p10tefIs0g">Give the digital book as a gift</a>
     </article>
 
+  <section class="giftpair">
+    <p>Want to give both books? One gift certificate covers the pair.</p>
+    <a class="btn btn-gift" href="https://buy.stripe.com/dRm7sMfx6cyp7Fh8ZKfIs0h">Give both digital books as a gift</a>
+  </section>
+
     <article class="card">
       <div class="cover-wrap">
         <div class="ribbon">Mid Feb '27</div>
@@ -190,11 +196,6 @@
     </article>
 
   </main>
-
-  <section class="giftpair">
-    <p>Want to give both books? One gift certificate covers the pair.</p>
-    <a class="btn btn-gift" href="https://buy.stripe.com/dRm7sMfx6cyp7Fh8ZKfIs0h">Give both digital books as a gift</a>
-  </section>
 
   <section class="shared">
     <p>The Louisiana Bayou Krewe stories follow ten friends, Claude the cat, Beau the beagle, Pierre the pelican and the rest of the Krewe, through the parades, bonfires and country Mardi Gras traditions of Louisiana. Every book is a read-along with gentle narration, soft music, surprises to tap, and Color &amp; Play pages children can color and play right inside the book.</p>
