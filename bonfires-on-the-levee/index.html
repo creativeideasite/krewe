@@ -6,7 +6,7 @@
 <title>A Bayou Krewe Christmas - Read-Along</title>
 <script>
 (function(){
-  var STAMP = '20261221T030128Z';
+  var STAMP = '20261221T033830Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbk2FreshCheck') === STAMP) return;
@@ -649,7 +649,7 @@
 <script src="pages-2.js?v=1"></script>
 <script src="pages-3.js?v=1"></script>
 <script src="pages-4.js?v=1"></script>
-<script src="pages-5.js?v=1"></script>
+<script src="pages-5.js?v=2"></script>
 <script src="pages-6.js?v=1"></script>
 <script src="anim.js?v=1"></script>
 <script src="anim2.js?v=1"></script>
@@ -700,8 +700,8 @@ var capEl = document.getElementById('caption');
 var pagePickerEl = document.getElementById('pagePicker');
 function pagePickerLabel(i, p){
   if (i === 0) return 'Page 1 \u00B7 Title page';
-  if (p.krewe) return 'Page ' + (i + 1) + ' \u00B7 Meet the Krewe';
   if (p.sign) return 'Page ' + (i + 1) + ' \u00B7 Signing page';
+  if (p.krewe) return 'Page ' + (i + 1) + ' \u00B7 Meet the Krewe';
   if (p.dedication) return 'Page ' + (i + 1) + ' \u00B7 Dedication';
   if (p.play){
     /* Sheet title, shortened at a whole-word boundary (max 28 chars)
@@ -2166,6 +2166,11 @@ function openDraw(){
     if (erMaze){ erMaze.classList.remove('on'); erMaze.setAttribute('aria-pressed', 'false'); }
     drawFillSet(false);
   } else if (!DRAW_FILL_OFF[PAGES[idx].book]){
+    /* work-batch207: Robin's December 12 ruling - a coloring page
+       opens with the fill bucket active. Book Two's reader already
+       carried this branch; Book One's copy had been lost, leaving
+       every page on the pencil. The pecan page (37) joins the maze
+       (43) above as a Draw page that opens with the pencil. */
     drawFillSet(true);
   }
   drawOpen = true;
