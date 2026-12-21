@@ -12,7 +12,7 @@
 
 <script>
 (function(){
-  var STAMP = '20261221T030128Z';
+  var STAMP = '20261221T033830Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -632,7 +632,7 @@
 var GIFS = window.GIFS || {};
 var GIF_STILLS = window.GIF_STILLS || {};
 var PAGES = window.PAGES || [];
-if (PAGES[0]) PAGES[0].animFile = window.TITLEGIF;if (PAGES[39]) PAGES[39].animFile = window.TITLEGIF;if (PAGES[30]) PAGES[30].animFile = window.DEDGIF;
+if (PAGES[0]) PAGES[0].animFile = window.TITLEGIF;if (PAGES[40]) PAGES[40].animFile = window.TITLEGIF;if (PAGES[30]) PAGES[30].animFile = window.DEDGIF;
 var AUDIO = window.AUDIO || {};
 
 var idx = 0;
@@ -672,6 +672,7 @@ var pagePickerEl = document.getElementById('pagePicker');
 function pagePickerLabel(i, p){
   if (i === 0) return 'Page 1 \u00B7 Title page';
   if (p.sign) return 'Page ' + (i + 1) + ' \u00B7 Signing page';
+  if (p.krewe) return 'Page ' + (i + 1) + ' \u00B7 Meet the Krewe';
   if (p.book === 2) return 'Page ' + (i + 1) + ' \u00B7 Dedication';
   if (p.play){
     /* Sheet title, shortened at a whole-word boundary (max 28 chars)
@@ -2113,11 +2114,18 @@ function openDraw(){
      pages, so the first drag draws the maze path instead of
      filling. The bucket stays available if the reader taps it
      deliberately; its corridor exclusion is unchanged. */
-  if (PAGES[idx].book === 43){
+  if (PAGES[idx].book === 43 || PAGES[idx].book === 37){
     drawErase = false;
     var erMaze = document.getElementById('drawEraser');
     if (erMaze){ erMaze.classList.remove('on'); erMaze.setAttribute('aria-pressed', 'false'); }
     drawFillSet(false);
+  } else if (!DRAW_FILL_OFF[PAGES[idx].book]){
+    /* work-batch207: Robin's December 12 ruling - a coloring page
+       opens with the fill bucket active. Book Two's reader already
+       carried this branch; Book One's copy had been lost, leaving
+       every page on the pencil. The pecan page (37) joins the maze
+       (43) above as a Draw page that opens with the pencil. */
+    drawFillSet(true);
   }
   drawOpen = true;
   pagePickerEl.disabled = true;
@@ -2938,8 +2946,8 @@ render();
 </script>
 <script>
 (function(){
-  var files = ["anim.js?v=1", "anim2.js?v=1", "pages-2.js?v=6", "pages-3.js?v=6", "pages-4.js?v=6", "pages-5.js?v=6", "pages-6.js?v=6", "pages-7.js?v=6", "pages-8.js?v=6", "pages-9.js?v=6", "pages-10.js?v=6", "pages-11.js?v=6", "pages-12.js?v=6", "audio-1.js?v=1", "audio-2.js?v=1", "gifs.js?v=1", "gifs2.js?v=1", "gifs3.js?v=1", "gifs4.js?v=1", "gifs5.js?v=1", "gifs6.js?v=1", "gifs7.js?v=1", "gifs8.js?v=1", "gifs9.js?v=1", "gifs10.js?v=1", "gifs11.js?v=1", "dedanim.js?v=1", "dedanim2.js?v=1", "stills.js?v=1", "music.js?v=1"];
-  var animmap = [[0, "TITLEGIF"], [39, "TITLEGIF"], [30, "DEDGIF"]];
+  var files = ["anim.js?v=1", "anim2.js?v=1", "pages-2.js?v=6", "pages-3.js?v=6", "pages-4.js?v=6", "pages-5.js?v=6", "pages-6.js?v=6", "pages-7.js?v=6", "pages-8.js?v=6", "pages-9.js?v=6", "pages-10.js?v=6", "pages-11.js?v=7", "pages-12.js?v=7", "audio-1.js?v=1", "audio-2.js?v=2", "gifs.js?v=1", "gifs2.js?v=1", "gifs3.js?v=1", "gifs4.js?v=1", "gifs5.js?v=1", "gifs6.js?v=1", "gifs7.js?v=1", "gifs8.js?v=1", "gifs9.js?v=1", "gifs10.js?v=1", "gifs11.js?v=1", "dedanim.js?v=1", "dedanim2.js?v=1", "stills.js?v=1", "music.js?v=1"];
+  var animmap = [[0, "TITLEGIF"], [40, "TITLEGIF"], [30, "DEDGIF"]];
   var i = 0;
   function done(){
     if (window.PAGES){
@@ -2947,7 +2955,7 @@ render();
         if (window.PAGES[animmap[k][0]]) window.PAGES[animmap[k][0]].animFile = window[animmap[k][1]];
       }
     }
-    if (window.PAGES && window.PAGES.length === 40 && window.__lbkDataReady) window.__lbkDataReady();
+    if (window.PAGES && window.PAGES.length === 41 && window.__lbkDataReady) window.__lbkDataReady();
   }
   function next(){
     if (i >= files.length){ done(); return; }
