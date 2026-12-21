@@ -12,7 +12,7 @@
 
 <script>
 (function(){
-  var STAMP = '20261220T125312Z';
+  var STAMP = '20261221T030128Z';
   try {
     if (!window.fetch || !window.sessionStorage) return;
     if (sessionStorage.getItem('lbkFreshCheck') === STAMP) return;
@@ -125,6 +125,14 @@
      spread row above, untouched. */
   body.playpage .controls{justify-content:flex-start;}
   body.playpage #pagePicker{order:5;}
+  /* Work-batch206 (Robin 2026-12-20): on the Color & Play pages the
+     row flips - the Color & Play button goes first, on the left,
+     and the three round buttons sit on the other side. The picker
+     row below is unchanged; story and signing pages are untouched. */
+  body.playpage #playBtn{order:1;}
+  body.playpage #prevBtn{order:2;}
+  body.playpage #readBtn{order:3;}
+  body.playpage #nextBtn{order:4;}
   @media (min-width:700px) and (max-width:1100px){
     body.playpage .stage:not(.fs){width:min(584px, 100%); margin-left:auto; margin-right:auto;}
   }
@@ -387,7 +395,20 @@
     <div id="drawZoomHint">Pinch to zoom — make it bigger to color the small spots!</div>
     <div id="drawWordList" aria-live="polite"></div>
     <div class="trow" id="drawBar">
-      <button class="toolbtn drawIconBtn" id="drawFillBtn" aria-pressed="false" aria-label="Fill">&#129530;</button>
+      <button class="toolbtn drawIconBtn" id="drawFillBtn" aria-pressed="false" aria-label="Fill"><svg viewBox="0 0 256 256" width="27" height="27" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M159 208c0-7 12-11 27-12 8 0 14-3 21-4 13-2 25 3 25 10 0 9-17 15-38 15-19 0-35-3-35-9z" fill="#7B2D8B" stroke="#28203C" stroke-width="6"/>
+<path d="M228 174c1 6-2 10-7 10-6 0-9-5-6-10l6-9c3 3 6 6 7 9z" fill="#7B2D8B" stroke="#28203C" stroke-width="5"/>
+<g transform="rotate(40 103 85)">
+<path d="M58 55V43a45 34 0 0 1 90 0v12" fill="none" stroke="#28203C" stroke-width="8"/>
+<path d="M53 58l13 72c2 12 73 12 75 0l12-72z" fill="#B9C4CE" stroke="#28203C" stroke-width="8"/>
+<path d="M68 81l7 39" fill="none" stroke="#E6ECF1" stroke-width="6"/>
+<ellipse cx="103" cy="57" rx="50" ry="16" fill="#F3EEDC" stroke="#28203C" stroke-width="8"/>
+<path d="M61 59q13-9 42-9 31 0 42 9-11 10-42 10-28 0-42-10z" fill="#7B2D8B"/>
+</g>
+<path d="M152 88c22 2 35 12 43 29 7 16 1 38 7 60 3 12 2 24-9 26-10 1-14-7-15-17-2-19 3-41-3-54-5-13-16-23-31-26" fill="#7B2D8B" stroke="#28203C" stroke-width="6"/>
+<path d="M143 98q10-11 19-7l-1 14-16-2z" fill="#7B2D8B"/>
+<path d="M187 139c2 11 0 23 1 31" fill="none" stroke="#B07CC4" stroke-width="4"/>
+</g></svg></button>
       <button class="toolbtn drawIconBtn" id="drawColorBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose a color. Current color: Purple"><span id="drawColorDot" aria-hidden="true"></span></button>
       <button class="toolbtn drawIconBtn" id="drawUndo" aria-label="Undo">&#8630;</button>
       <button class="toolbtn drawIconBtn on" id="drawPencilBtn" aria-haspopup="dialog" aria-expanded="false" aria-pressed="true" aria-label="Choose a brush size">&#9999;&#65039;</button>
