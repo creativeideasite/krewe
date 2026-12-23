@@ -98,6 +98,31 @@ const CARDS = {
     backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
     emailSubject: 'A Louisiana Bayou Krewe Christmas card for you'
   },
+  groupchristmas: {
+    id: 'groupchristmas',
+    name: 'Merry Christmas, Y\u2019all',
+    viewPage: 'view-groupchristmas.html',
+    occasion: 'Christmas',
+    blurb: 'The whole Krewe together at the bonfires, for sending to a whole group at once.',
+    front: 'img/groupchristmas-front.jpg',
+    frontPlain: 'img/groupchristmas-front-plain.jpg',
+    insideLeft: 'img/groupchristmas-inside-left.jpg',
+    insideRight: 'img/groupchristmas-inside-right.jpg',
+    back: 'img/card-back.jpg',
+    video: 'video/merry-christmas-yall-flip.mp4',
+    videos: {
+      none: 'video/merry-christmas-yall-flip.mp4',
+      bumbly: 'video/merry-christmas-yall-flip-bumbly.mp4',
+      saints: 'video/merry-christmas-yall-flip-saints.mp4',
+      musicbox: 'video/merry-christmas-yall-flip-musicbox.mp4',
+      gentle: 'video/merry-christmas-yall-flip-gentle.mp4'
+    },
+    frontAlt: 'Christmas card front: the whole Louisiana Bayou Krewe, all ten friends, waving on the levee with the Christmas bonfires glowing behind them. The words read, Merry Christmas y\u2019all.',
+    insideLeftAlt: 'Inside of the Christmas card, left page: the whole Krewe gathered close around a bonfire on the levee at dusk.',
+    insideRightAlt: 'Inside of the Christmas card, right page. The words read, Merry Christmas, y\u2019all, and wonderful end-of-year wishes. May your homes be warm, your tables full, and your hearts light.',
+    backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
+    emailSubject: 'A Louisiana Bayou Krewe Christmas card for you'
+  },
   kwanzaa: {
     id: 'kwanzaa',
     name: 'Kwanzaa',
