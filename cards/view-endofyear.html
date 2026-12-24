@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Card for You · The Louisiana Bayou Krewe</title>
+<meta name="description" content="Someone sent you a Louisiana Bayou Krewe greeting card. Flip through it, front, inside, and back.">
+<meta name="theme-color" content="#38205E">
+<style>
+  :root{ --cream:#FFF7E0; --paper:#FFFDF6; --gold:#C89E54; --ink:#33261F; --brown:#4A3205; --line:#EFE3C2; }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--cream); color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif; line-height:1.55;}
+  html,body{overflow-x:hidden;}
+  .wrap{max-width:680px; margin:0 auto; padding:16px 18px 40px; position:relative;}
+  header{text-align:center; padding:14px 0 4px;}
+  .series{letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--brown); font-weight:700;}
+  h1{font-size:1.45rem; margin:.25em 0 .05em; color:var(--brown); line-height:1.2;}
+  .tagline{font-style:italic; margin:.35em 0 0; font-size:1.05rem;}
+  .stage{overflow:hidden; border-radius:22px; margin:14px 0 6px; transition:height .45s ease;}
+  .track{display:flex; transition:transform .45s ease; align-items:flex-start;}
+  .page{flex:0 0 100%; background:var(--paper); border:2px solid var(--line); border-radius:22px;
+    padding:16px; box-shadow:0 8px 28px rgba(60,40,10,.14); text-align:center;}
+  .page img{width:100%; height:auto; max-height:56vh; object-fit:contain; border-radius:12px; display:block;}
+  .page img.front, .page img.back, .page img.insidepage{max-width:460px; margin:0 auto;}
+  .notearea{background:var(--cream); border:2px solid var(--line); border-radius:16px;
+    padding:16px 20px; margin-top:16px; text-align:left;}
+  .notearea .forline{font-weight:700; color:var(--brown); margin:0 0 6px;}
+  .notearea .msgtext{margin:0; font-size:1.08rem; white-space:pre-wrap; word-wrap:break-word;}
+  .notearea .sigline{margin:10px 0 0; font-style:italic; color:var(--brown);}
+  .backfoot{margin:14px 0 2px; font-size:.98rem;}
+  .backfoot a{color:#1A5FB4; font-weight:700;}
+  .musiccredit{font-size:.8rem; color:var(--brown); margin:10px 0 0;}
+  .soundbtn{position:absolute; top:14px; right:14px; width:48px; height:48px; border-radius:50%;
+    border:2px solid var(--gold); background:#fff; color:var(--brown); font-size:1.25rem; line-height:1;
+    cursor:pointer; box-shadow:0 4px 12px rgba(60,40,10,.2); display:none; z-index:5;}
+  .soundbtn.off{opacity:.45; text-decoration:line-through;}
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px;
+    position:sticky; bottom:10px; z-index:6; background:rgba(255,247,224,.94);
+    border:2px solid var(--line); border-radius:999px; padding:8px 10px;
+    box-shadow:0 6px 18px rgba(60,40,10,.18);}
+  .arrow{flex:0 0 auto; width:64px; height:64px; border-radius:50%; border:2px solid var(--gold);
+    background:#fff; color:var(--brown); font-size:1.7rem; line-height:1; cursor:pointer;
+    font-family:Arial,Helvetica,sans-serif; box-shadow:0 4px 12px rgba(60,40,10,.2);}
+  .arrow:disabled{opacity:.35; cursor:default; box-shadow:none;}
+  .dots{display:flex; gap:10px; justify-content:center; flex:1;}
+  .dot{width:14px; height:14px; border-radius:50%; border:2px solid var(--gold); background:#fff;
+    padding:0; cursor:pointer;}
+  .dot.on{background:var(--gold);}
+  .hint{text-align:center; font-size:.92rem; color:var(--brown); margin:10px 0 0; font-style:italic;}
+  footer{text-align:center; font-size:.92rem; color:var(--brown); margin-top:28px;}
+  footer a{color:#1A5FB4;}
+</style>
+
+<link rel="canonical" href="https://krewe.creativeideasite.com/cards/view-endofyear.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Louisiana Bayou Krewe">
+<meta property="og:title" content="A Card for You · The Louisiana Bayou Krewe">
+<meta property="og:description" content="Someone sent you a Louisiana Bayou Krewe greeting card. Flip through it, front, inside, and back.">
+<meta property="og:url" content="https://krewe.creativeideasite.com/cards/view-endofyear.html">
+<meta property="og:image" content="https://krewe.creativeideasite.com/cards/img/endofyear-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Card for You · The Louisiana Bayou Krewe">
+<meta name="twitter:description" content="Someone sent you a Louisiana Bayou Krewe greeting card. Flip through it, front, inside, and back.">
+<meta name="twitter:image" content="https://krewe.creativeideasite.com/cards/img/endofyear-front.jpg">
+</head>
+<body>
+<div class="wrap">
+  <button type="button" class="soundbtn" id="soundbtn" aria-label="Turn the music off" aria-pressed="true">&#9836;</button>
+  <header>
+    <p class="series">The Louisiana Bayou Krewe · Greeting Cards</p>
+    <h1 id="headline">A card for you</h1>
+    <p class="tagline">Flip through it, front, inside, and back.</p>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="track" id="track">
+      <section class="page" aria-label="Front of the card">
+        <img class="front" id="img-front" src="" alt="Louisiana Bayou Krewe greeting card front">
+      </section>
+      <section class="page" aria-label="Inside of the card, left page">
+        <img class="insidepage" id="img-inside-left" src="" alt="Greeting card inside, left page">
+      </section>
+      <section class="page" aria-label="Inside of the card, right page">
+        <img class="insidepage" id="img-inside-right" src="" alt="Greeting card inside, right page">
+        <div class="notearea">
+          <p class="forline" id="forline" style="display:none;"></p>
+          <p class="msgtext" id="msgtext"></p>
+          <p class="sigline" id="sigline" style="display:none;"></p>
+        </div>
+      </section>
+      <section class="page" aria-label="Back of the card">
+        <img class="back" id="img-back" src="" alt="Greeting card back">
+        <p class="backfoot"><a href="https://creativeideasite.com/start">More from the Louisiana Bayou Krewe</a></p>
+        <p class="musiccredit" id="musiccredit" style="display:none;"></p>
+      </section>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button type="button" class="arrow" id="prev" aria-label="Previous page">&#8592;</button>
+    <div class="dots" id="dots" role="tablist" aria-label="Card pages"></div>
+    <button type="button" class="arrow" id="next" aria-label="Next page">&#8594;</button>
+  </div>
+  <p class="hint" id="hint">Tap the arrow to open the card.</p>
+
+  <footer>
+    <p>Sent with love from the Louisiana Bayou Krewe bookshelf.</p>
+    <p>Louisiana Bayou Krewe card artwork © 2026 Robin W. Rials. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="cards.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var card = CARDS[params.get('c')] || CARDS.endofyear;
+
+  function val(key) {
+    var raw = params.get(key);
+    if (!raw) return '';
+    var decoded = b64urlDecode(raw);
+    return decoded === null ? '' : decoded.trim();
+  }
+
+  var to = val('t'), msg = val('m'), from = val('f');
+
+  // ---- Music, if the sender picked a tune ----
+  var tune = TUNES[params.get('s')] || TUNES.none;
+  var music = null;
+  if (tune.file) {
+    music = new Audio(tune.file);
+    music.loop = true;
+    music.volume = 0.2;
+    music.preload = 'auto';
+    var soundBtn = document.getElementById('soundbtn');
+    soundBtn.style.display = 'block';
+    var musicStarted = false;
+    var musicOn = true;
+    function startMusic() {
+      if (musicStarted) return;
+      musicStarted = true;
+      if (!musicOn) return;
+      var p = music.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    document.addEventListener('pointerdown', startMusic, { once: true });
+    document.addEventListener('keydown', startMusic, { once: true });
+    soundBtn.addEventListener('click', function () {
+      musicOn = !musicOn;
+      soundBtn.classList.toggle('off', !musicOn);
+      soundBtn.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
+      soundBtn.setAttribute('aria-label', musicOn ? 'Turn the music off' : 'Turn the music on');
+      if (musicOn) {
+        musicStarted = true;
+        var p = music.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        music.pause();
+      }
+    });
+    if (tune.credit) {
+      var mc = document.getElementById('musiccredit');
+      mc.textContent = tune.credit;
+      mc.style.display = 'block';
+    }
+  }
+
+  var frontImg = document.getElementById('img-front');
+  frontImg.src = card.front;
+  frontImg.alt = card.frontAlt;
+  var insideLeftImg = document.getElementById('img-inside-left');
+  insideLeftImg.src = card.insideLeft;
+  insideLeftImg.alt = card.insideLeftAlt;
+  var insideRightImg = document.getElementById('img-inside-right');
+  insideRightImg.src = card.insideRight;
+  insideRightImg.alt = card.insideRightAlt;
+  var backImg = document.getElementById('img-back');
+  backImg.src = card.back;
+  backImg.alt = card.backAlt;
+
+  if (to) {
+    var forline = document.getElementById('forline');
+    forline.textContent = 'For ' + to;
+    forline.style.display = 'block';
+    document.getElementById('headline').textContent = 'A card for ' + to;
+  }
+  document.getElementById('msgtext').textContent = msg ||
+    'Someone was thinking of you and sent a little Louisiana sunshine your way.';
+  if (from) {
+    var sig = document.getElementById('sigline');
+    sig.textContent = from;
+    sig.style.display = 'block';
+  }
+
+  var track = document.getElementById('track');
+  var dotsBox = document.getElementById('dots');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var hint = document.getElementById('hint');
+  var hints = ['Tap the arrow to open the card.', 'Keep flipping, the greeting is on the next page.', 'One more flip for the back of the card.', 'That is the whole card. Flip back any time.'];
+  var total = 4;
+  var idx = 0;
+  var dots = [];
+
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'dot';
+      d.setAttribute('aria-label', 'Go to page ' + (n + 1));
+      d.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(d);
+      dots.push(d);
+    })(i);
+  }
+
+  var stageEl = document.getElementById('stage');
+  function fitStage() {
+    var pg = track.children[idx];
+    if (pg) stageEl.style.height = pg.offsetHeight + 'px';
+  }
+
+  function go(n) {
+    idx = Math.max(0, Math.min(total - 1, n));
+    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+    fitStage();
+    dots.forEach(function (d, j) { d.classList.toggle('on', j === idx); });
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === total - 1;
+    hint.textContent = hints[idx];
+  }
+
+  prevBtn.addEventListener('click', function () { go(idx - 1); });
+  nextBtn.addEventListener('click', function () { go(idx + 1); });
+
+  var startX = null;
+  var stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 45) go(idx + (dx < 0 ? 1 : -1));
+    startX = null;
+  }, { passive: true });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(idx + 1);
+    if (e.key === 'ArrowLeft') go(idx - 1);
+  });
+
+  [frontImg, insideLeftImg, insideRightImg, backImg].forEach(function (im) {
+    im.addEventListener('load', fitStage);
+  });
+  window.addEventListener('resize', fitStage);
+
+  go(0);
+})();
+</script>
+</body>
+</html>

@@ -123,6 +123,31 @@ const CARDS = {
     backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
     emailSubject: 'A Louisiana Bayou Krewe Christmas card for you'
   },
+  endofyear: {
+    id: 'endofyear',
+    name: 'End-of-Year Wishes',
+    viewPage: 'view-endofyear.html',
+    occasion: 'End of Year',
+    blurb: 'The whole Krewe at sunset on the river, for sending to a whole group at once.',
+    front: 'img/endofyear-front.jpg',
+    frontPlain: 'img/endofyear-front-plain.jpg',
+    insideLeft: 'img/endofyear-inside-left.jpg',
+    insideRight: 'img/endofyear-inside-right.jpg',
+    back: 'img/card-back.jpg',
+    video: 'video/end-of-year-wishes-flip.mp4',
+    videos: {
+      none: 'video/end-of-year-wishes-flip.mp4',
+      bumbly: 'video/end-of-year-wishes-flip-bumbly.mp4',
+      saints: 'video/end-of-year-wishes-flip-saints.mp4',
+      musicbox: 'video/end-of-year-wishes-flip-musicbox.mp4',
+      gentle: 'video/end-of-year-wishes-flip-gentle.mp4'
+    },
+    frontAlt: 'End-of-year card front: the whole Louisiana Bayou Krewe, all ten friends, waving on the levee at sunset with a cabin porch lit behind them. The words read, Sending wonderful end-of-year wishes.',
+    insideLeftAlt: 'Inside of the end-of-year card, left page: the whole Krewe gathered on the levee at sunset beside the river.',
+    insideRightAlt: 'Inside of the end-of-year card, right page. The words read, Wishing you a peaceful end to the year and a bright start to the new one. May your homes be warm and your hearts light.',
+    backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
+    emailSubject: 'A Louisiana Bayou Krewe card for you'
+  },
   kwanzaa: {
     id: 'kwanzaa',
     name: 'Kwanzaa',
