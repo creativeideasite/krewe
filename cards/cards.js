@@ -148,6 +148,31 @@ const CARDS = {
     backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
     emailSubject: 'A Louisiana Bayou Krewe card for you'
   },
+  merryeverything: {
+    id: 'merryeverything',
+    name: "Merry Everything, Y'all",
+    viewPage: 'view-merryeverything.html',
+    occasion: 'Holidays',
+    blurb: 'The whole Krewe at the bonfires with a menorah, a kinara, and little oil lamps, for every holiday at once.',
+    front: 'img/merryeverything-front.jpg',
+    frontPlain: 'img/merryeverything-front-plain.jpg',
+    insideLeft: 'img/merryeverything-inside-left.jpg',
+    insideRight: 'img/merryeverything-inside-right.jpg',
+    back: 'img/card-back.jpg',
+    video: 'video/merry-everything-flip.mp4',
+    videos: {
+      none: 'video/merry-everything-flip.mp4',
+      bumbly: 'video/merry-everything-flip-bumbly.mp4',
+      saints: 'video/merry-everything-flip-saints.mp4',
+      musicbox: 'video/merry-everything-flip-musicbox.mp4',
+      gentle: 'video/merry-everything-flip-gentle.mp4'
+    },
+    frontAlt: "Merry Everything card front: the whole Louisiana Bayou Krewe, all ten friends, waving on the levee at dusk with two bonfires behind them, a lit menorah and a lit kinara in front, and a row of small oil lamps along the grass. The words read, Merry Everything y'all.",
+    insideLeftAlt: 'Inside of the Merry Everything card, left page: the whole Krewe close around a bonfire on the levee at dusk.',
+    insideRightAlt: "Inside of the Merry Everything card, right page. The words read, Merry everything, y'all, and wonderful end-of-year wishes. May your homes be warm, your tables full, and your hearts light.",
+    backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
+    emailSubject: 'A Louisiana Bayou Krewe card for you'
+  },
   kwanzaa: {
     id: 'kwanzaa',
     name: 'Kwanzaa',
