@@ -673,6 +673,54 @@ const CARDS = {
     backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
     emailSubject: 'A Louisiana Bayou Krewe Anniversary card for you'
   },
+  papanoel: {
+    id: 'papanoel',
+    name: 'Papa Noël Passes By',
+    viewPage: 'view-papanoel.html',
+    occasion: 'Christmas',
+    tagline: 'Papa Noël glides past on the moonlit bayou, pulled by his five alligators, while Ruby and Camille wave.',
+    greeting: 'Papa Noël is on his way. Merry Christmas from the bayou!',
+    front: 'img/papanoel-front.jpg',
+    frontPlain: 'img/papanoel-front-plain.jpg',
+    inside: 'img/papanoel-inside.jpg',
+    insideLeft: 'img/papanoel-inside-left.jpg',
+    insideRight: 'img/papanoel-inside-right.jpg',
+    back: 'img/card-back.jpg',
+    frontAlt: 'Front of the Christmas card: Papa Noël in his pirogue pulled by five alligators across the moonlit bayou, Ruby waving from the water and Camille waving from the bank. The words read, Joyeux Noël!',
+    insideLeftAlt: 'Inside of the Christmas card, left page: a small picture on cream of the pirogue gliding away into the moonlight, with Ruby and Camille still waving.',
+    insideRightAlt: 'Inside of the Christmas card, right page, on plain cream with a small gold fleur-de-lis. The words read, Papa Noël is on his way. Merry Christmas from the bayou!',
+    videos: {
+      none: 'video/krewe-papa-noel-flip.mp4',
+      bumbly: 'video/krewe-papa-noel-flip-bumbly.mp4',
+      saints: 'video/krewe-papa-noel-flip-saints.mp4',
+      musicbox: 'video/krewe-papa-noel-flip-musicbox.mp4',
+      gentle: 'video/krewe-papa-noel-flip-gentle.mp4'
+    }
+  },
+  beausbirthdaycake: {
+    id: 'beausbirthdaycake',
+    name: "Beau's Birthday Cake",
+    viewPage: 'view-beausbirthdaycake.html',
+    occasion: 'Birthday',
+    tagline: 'Beau gets a tall birthday cake all to himself on the porch, candles lit and ready to wish on.',
+    greeting: 'Hope your day takes the cake!',
+    front: 'img/beausbirthdaycake-front.jpg',
+    frontPlain: 'img/beausbirthdaycake-front-plain.jpg',
+    inside: 'img/beausbirthdaycake-inside.jpg',
+    insideLeft: 'img/beausbirthdaycake-inside-left.jpg',
+    insideRight: 'img/beausbirthdaycake-inside-right.jpg',
+    back: 'img/card-back.jpg',
+    frontAlt: 'Front of the birthday card: Beau on a Louisiana porch beside a tall three-layer birthday cake with five lit candles. The words read, Happy Birthday!',
+    insideLeftAlt: 'Inside of the birthday card, left page: a small picture on cream of Beau leaning in toward his cake and its five candles, with a slice of cake waiting.',
+    insideRightAlt: 'Inside of the birthday card, right page, on plain cream with a small gold fleur-de-lis. The words read, Hope your day takes the cake!',
+    videos: {
+      none: 'video/krewe-beaus-birthday-cake-flip.mp4',
+      bumbly: 'video/krewe-beaus-birthday-cake-flip-bumbly.mp4',
+      saints: 'video/krewe-beaus-birthday-cake-flip-saints.mp4',
+      musicbox: 'video/krewe-beaus-birthday-cake-flip-musicbox.mp4',
+      gentle: 'video/krewe-beaus-birthday-cake-flip-gentle.mp4'
+    }
+  },
   bonfireslevee: {
     id: 'bonfireslevee',
     name: 'Bonfires on the Levee',
