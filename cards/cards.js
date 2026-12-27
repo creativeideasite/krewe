@@ -693,8 +693,8 @@ const CARDS = {
       gentle: 'video/krewe-surprise-party-flip-gentle.mp4'
     },
     frontAlt: 'Birthday card front: Claude the cat leaps out in a party hat while Nanette the nutria and Remy the raccoon pop out of their hiding places on a porch, confetti in the air. The words read, Surprise! Happy Birthday!',
-    insideLeftAlt: 'Inside of the birthday card, left page: Nanette, Remy, and Claude celebrating on the porch with balloons, bunting, and presents.',
-    insideRightAlt: 'Inside of the birthday card, right page: the porch party opens onto the bayou. The words read, The whole Krewe is glad you were born!',
+    insideLeftAlt: 'Inside of the birthday card, left page: Nanette, Remy, and Claude in party hats with balloons, presents, and bunting, in a small picture centered on a cream page.',
+    insideRightAlt: 'Inside of the birthday card, right page, on plain cream with a small gold fleur-de-lis. The words read, The whole Krewe is glad you were born!',
     backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
     emailSubject: 'A Louisiana Bayou Krewe birthday card for you'
   },
