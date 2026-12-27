@@ -673,6 +673,30 @@ const CARDS = {
     backAlt: 'Back of the card: the whole Louisiana Bayou Krewe around a wooden sign, with a map of Louisiana showing Bossier City and Lake Charles.',
     emailSubject: 'A Louisiana Bayou Krewe Anniversary card for you'
   },
+  bonfireslevee: {
+    id: 'bonfireslevee',
+    name: 'Bonfires on the Levee',
+    viewPage: 'view-bonfireslevee.html',
+    occasion: 'Christmas',
+    tagline: 'Arceneaux, Pierre, Beau, and Claude watch the Christmas Eve bonfires glow on the river.',
+    greeting: 'May your Christmas glow warm and bright.',
+    front: 'img/bonfireslevee-front.jpg',
+    frontPlain: 'img/bonfireslevee-front-plain.jpg',
+    inside: 'img/bonfireslevee-inside.jpg',
+    insideLeft: 'img/bonfireslevee-inside-left.jpg',
+    insideRight: 'img/bonfireslevee-inside-right.jpg',
+    back: 'img/card-back.jpg',
+    frontAlt: 'Front of the Christmas card: Arceneaux, Pierre, Beau, and Claude on the levee grass at dusk, watching a teepee bonfire glow on the river. The words read, Merry Christmas.',
+    insideLeftAlt: 'Inside of the Christmas card, left page: a small picture on cream of a levee bonfire, with Papa Noel passing on the river in a pirogue pulled by five alligators.',
+    insideRightAlt: 'Inside of the Christmas card, right page, on plain cream with a small gold fleur-de-lis. The words read, May your Christmas glow warm and bright.',
+    videos: {
+      none: 'video/krewe-bonfires-levee-flip.mp4',
+      bumbly: 'video/krewe-bonfires-levee-flip-bumbly.mp4',
+      saints: 'video/krewe-bonfires-levee-flip-saints.mp4',
+      musicbox: 'video/krewe-bonfires-levee-flip-musicbox.mp4',
+      gentle: 'video/krewe-bonfires-levee-flip-gentle.mp4'
+    }
+  },
   surpriseparty: {
     id: 'surpriseparty',
     name: 'A Krewe Surprise Party',
