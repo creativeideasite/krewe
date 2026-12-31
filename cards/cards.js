@@ -44,6 +44,14 @@ const TUNES = {
     videoLabel: 'Gentle Music Box',
     file: 'audio/gentle.mp3',
     credit: null
+  },
+  auldlang: {
+    id: 'auldlang',
+    name: 'Auld Lang Syne',
+    pickLabel: 'Auld Lang Syne, the U.S. Navy Band, warm and full',
+    videoLabel: 'Auld Lang Syne',
+    file: 'audio/auldlang.mp3',
+    credit: 'Music: "Auld Lang Syne" performed by the U.S. Navy Band (public domain)'
   }
 };
 
@@ -215,7 +223,8 @@ const CARDS = {
       bumbly: 'video/new-years-eve-flip-bumbly.mp4',
       saints: 'video/new-years-eve-flip-saints.mp4',
       musicbox: 'video/new-years-eve-flip-musicbox.mp4',
-      gentle: 'video/new-years-eve-flip-gentle.mp4'
+      gentle: 'video/new-years-eve-flip-gentle.mp4',
+      auldlang: 'video/new-years-eve-flip-auldlang.mp4'
     },
     frontAlt: 'New Year\u2019s Eve card front: Beau the beagle and Claude the cat sit together on a dock watching gold and coral fireworks reflected on a Louisiana bayou. The words read, Happy New Year!',
     insideLeftAlt: 'Inside of the New Year\u2019s Eve card, left page: fireworks over the bayou, reflected in the water.',
